@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>潮汐水族箱 · TIDEWATER</title>
+  <meta name="description" content="一块会呼吸的写实水族箱，为 iPhone 横屏充电时刻设计。轻触投喂、搅动水流，让时间慢下来。">
+  <meta name="theme-color" content="#052b33">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="潮汐水族箱">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+  <canvas id="tank" aria-label="可互动的写实海水水族箱"></canvas>
+  <p class="sr-only" id="tankDescription">一座有蓝倒吊、公子小丑、黄金吊、火焰仙、紫皇后和青魔鱼群的海水水族箱。轻触水面投喂鱼食，按住拖动可以掠起水流，轻触鱼会看到它的名字。</p>
+
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div id="ui">
+    <header class="clock-cluster" id="clockCluster">
+      <div class="clock-line">
+        <span class="clock-period" id="clockPeriod" hidden>下午</span>
+        <div class="clock" id="clock" aria-label="当前时间">21:48</div>
+        <span class="clock-sec" id="clockSec" hidden>:00</span>
+      </div>
+      <div class="date-line" id="dateLine">
+        <span class="date-mark" aria-hidden="true"></span>
+        <span id="dateText">12月21日 周一</span>
+        <span class="date-sep" id="dateSep" aria-hidden="true">·</span>
+        <span id="lunarText">冬月十三</span>
+      </div>
+    </header>
+
+    <nav class="top-actions" id="topActions" aria-label="水族箱操作">
+      <button class="glass-btn feed-btn" id="feedBtn" type="button" aria-label="撒一把鱼食" title="投喂（空格）">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <circle cx="8.3" cy="6.8" r="1.45"/>
+          <circle cx="13.2" cy="5.8" r="1.1" opacity=".8"/>
+          <circle cx="16.6" cy="9" r="1.35"/>
+          <circle cx="9.8" cy="12.2" r="1.25" opacity=".9"/>
+          <circle cx="14.7" cy="13.5" r="1.55"/>
+          <circle cx="18.6" cy="15.2" r="1" opacity=".7"/>
+          <circle cx="10.5" cy="17.8" r="1.25"/>
+          <path d="M8.8 20.6c2.7-.9 5.3-1 8-.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+        </svg>
+        <span>投喂</span>
+      </button>
+      <button class="glass-btn icon-btn" id="settingsBtn" type="button" aria-label="打开水族箱设置" aria-expanded="false" aria-controls="settingsPanel" title="设置（S）">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 7h8.2M17.8 7H20M4 17h2.2M11.8 17H20"/>
+          <circle cx="15" cy="7" r="2.3"/>
+          <circle cx="9" cy="17" r="2.3"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="hint" id="hint" role="note">
+      <span class="hint-dot" aria-hidden="true"><i></i></span>
+      <span id="hintText">轻触水面投喂 · 拖动掠起水流</span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="fish-tag" id="fishTag" aria-hidden="true">
+      <div class="fish-tag-head">
+        <span class="fish-tag-name" id="fishTagName">小蓝</span>
+        <span class="fish-tag-species" id="fishTagSpecies">蓝倒吊</span>
+      </div>
+      <span class="fish-tag-note" id="fishTagNote">轻轻摆尾，好像在回应你</span>
+    </div>
+
+    <aside class="settings-panel" id="settingsPanel" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true" inert>
+      <div class="settings-head">
+        <div>
+          <p class="eyebrow">TIDEWATER · 设置</p>
+          <h2 id="settingsTitle">水族箱设置</h2>
+        </div>
+        <button class="close-btn" id="closeSettings" type="button" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-scroll" tabindex="-1">
+        <div class="settings-grid">
+          <section class="setting-group group-clock" aria-label="时钟设置">
+            <p class="group-label">时钟</p>
+            <label class="setting-row">
+              <span>显示时钟</span>
+              <span class="switch"><input type="checkbox" data-pref="showClock"><span class="track"></span></span>
+            </label>
+            <label class="setting-row">
+              <span>显示日期</span>
+              <span class="switch"><input type="checkbox" data-pref="showDate"><span class="track"></span></span>
+            </label>
+            <label class="setting-row">
+              <span>24 小时制</span>
+              <span class="switch"><input type="checkbox" data-pref="hour24"><span class="track"></span></span>
+            </label>
+            <label class="setting-row">
+              <span>显示秒数</span>
+              <span class="switch"><input type="checkbox" data-pref="showSeconds"><span class="track"></span></span>
+            </label>
+            <div class="setting-row range-row">
+              <label for="clockScale">时钟大小</label>
+              <output id="clockScaleOut" for="clockScale">100%</output>
+            </div>
+            <input class="range" id="clockScale" type="range" min="75" max="125" step="5" value="100" aria-label="时钟大小">
+          </section>
+
+          <div class="settings-col">
+            <section class="setting-group group-mood" aria-label="氛围设置">
+              <p class="group-label">氛围</p>
+              <div class="segmented" role="radiogroup" aria-label="水族箱氛围">
+                <label><input type="radio" name="atmosphere" value="auto" data-pref="atmosphere"><span>自动</span></label>
+                <label><input type="radio" name="atmosphere" value="day" data-pref="atmosphere"><span>日光</span></label>
+                <label><input type="radio" name="atmosphere" value="night" data-pref="atmosphere"><span>夜幕</span></label>
+              </div>
+            </section>
+
+            <section class="setting-group group-life" aria-label="互动设置">
+              <p class="group-label">互动</p>
+              <label class="setting-row">
+                <span>环境音</span>
+                <span class="switch"><input type="checkbox" data-pref="sound"><span class="track"></span></span>
+              </label>
+              <label class="setting-row">
+                <span>屏幕常亮</span>
+                <span class="switch"><input type="checkbox" data-pref="keepAwake"><span class="track"></span></span>
+              </label>
+              <label class="setting-row">
+                <span>新手提示</span>
+                <span class="switch"><input type="checkbox" data-pref="showHints"><span class="track"></span></span>
+              </label>
+            </section>
+          </div>
+        </div>
+
+        <p class="settings-footnote">设置会保存在本机。添加到主屏幕后，可全屏、离线使用。</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <svg class="curtain-mark" viewBox="0 0 104 44" fill="none" aria-hidden="true">
+        <path d="M2 22C17 6 37 5 51 22C36 38 17 38 2 22Z" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M51 22C66 6 86 5 102 22C86 38 66 38 51 22Z" stroke="currentColor" stroke-width="1.25"/>
+        <circle cx="37" cy="21" r="1.8" fill="currentColor"/>
+        <circle cx="68" cy="21" r="1.8" fill="currentColor"/>
+        <path d="M51 22l6-7M51 22l6 7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+      <p class="curtain-kicker">TIDEWATER</p>
+      <h1>潮汐水族箱</h1>
+      <p class="curtain-tagline">让时间，慢下来。</p>
+    </div>
+  </div>
+
+  <noscript><p style="position:fixed;inset:auto 20px 20px;color:#fff;z-index:99">请启用 JavaScript 来观看水族箱。</p></noscript>
+
+  <script src="js/species.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/aquarium.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

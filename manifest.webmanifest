@@ -1,0 +1,36 @@
+{
+  "id": "./",
+  "name": "潮汐水族箱 · TIDEWATER",
+  "short_name": "潮汐水族箱",
+  "description": "一块会呼吸的写实水族箱，为 iPhone 横屏充电时刻设计。轻触投喂、搅动水流，让时间慢下来。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "landscape",
+  "background_color": "#032832",
+  "theme_color": "#052b33",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

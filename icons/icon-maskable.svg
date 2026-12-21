@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="34%" cy="22%" r="95%">
+      <stop offset="0" stop-color="#176a70"/>
+      <stop offset="0.42" stop-color="#0a4552"/>
+      <stop offset="1" stop-color="#031f2a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5e4c1"/>
+      <stop offset="0.52" stop-color="#e5c892"/>
+      <stop offset="1" stop-color="#ba925c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c4ffe8" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#62b7a9" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#082f3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="21"/>
+    </filter>
+    <filter id="minor" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(66 66) scale(0.742)">
+  <circle cx="205" cy="118" r="310" fill="url(#sun)"/>
+  <g fill="#c9ffe8" opacity="0.075" filter="url(#soft)">
+    <path d="M180 -20 L260 -20 L350 500 L225 500 Z"/>
+    <path d="M288 -20 L330 -20 L405 470 L365 470 Z"/>
+    <path d="M88 -20 L130 -20 L180 430 L120 430 Z"/>
+  </g>
+  <g opacity="0.22" fill="none" stroke="#bcefe0" stroke-width="2.5" stroke-linecap="round">
+    <path d="M24 414 C112 391 171 426 253 411 C333 396 401 424 490 401"/>
+    <path d="M50 442 C137 423 203 447 276 435 C350 423 412 449 472 430"/>
+  </g>
+  <g filter="url(#soft)" opacity="0.45" fill="none" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round">
+    <path d="M82 262 C124 197 199 194 252 261 C198 327 124 328 82 262 Z"/>
+    <path d="M260 261 C315 194 390 197 430 262 C390 328 315 327 260 261 Z"/>
+  </g>
+  <g>
+    <!-- left fish, nose pointing toward the centre -->
+    <path d="M85 262 C43 243 24 227 18 228 C29 247 29 277 18 296 C27 297 47 281 85 262 Z" fill="url(#gold)"/>
+    <path d="M82 262 C124 197 199 194 252 261 C198 327 124 328 82 262 Z" fill="#0a3541" fill-opacity="0.46" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M106 242 C142 215 188 216 224 248" fill="none" stroke="#fff4d5" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+    <circle cx="212" cy="253" r="8" fill="#f7e8c7"/>
+    <circle cx="214" cy="253" r="3.8" fill="#06232d"/>
+    <!-- right fish, nose pointing toward the centre -->
+    <path d="M427 262 C469 243 488 227 494 228 C483 247 483 277 494 296 C485 297 465 281 427 262 Z" fill="url(#gold)"/>
+    <path d="M430 261 C388 197 313 194 260 261 C314 327 388 328 430 262 Z" fill="#0a3541" fill-opacity="0.46" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M406 242 C370 215 324 216 288 248" fill="none" stroke="#fff4d5" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
+    <circle cx="300" cy="253" r="8" fill="#f7e8c7"/>
+    <circle cx="298" cy="253" r="3.8" fill="#06232d"/>
+    <!-- tiny bubbles -->
+    <g fill="none" stroke="url(#gold)" stroke-width="4.5" opacity="0.72">
+      <circle cx="362" cy="168" r="12"/>
+      <circle cx="391" cy="134" r="7"/>
+      <circle cx="339" cy="132" r="4.5"/>
+    </g>
+    <g fill="#f6e3bb" opacity="0.65">
+      <circle cx="139" cy="169" r="5"/>
+      <circle cx="157" cy="147" r="3"/>
+    </g>
+  </g>
+</g>
+</svg>

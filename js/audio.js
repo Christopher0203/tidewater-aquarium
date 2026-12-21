@@ -49,26 +49,26 @@
 
       this.noiseFilter = ctx.createBiquadFilter();
       this.noiseFilter.type = "lowpass";
-      this.noiseFilter.frequency.value = 310;
-      this.noiseFilter.Q.value = 0.7;
+      this.noiseFilter.frequency.value = 420;
+      this.noiseFilter.Q.value = 0.55;
 
       // Water has a faint, airier hiss above the low rumble.
       this.airFilter = ctx.createBiquadFilter();
       this.airFilter.type = "bandpass";
-      this.airFilter.frequency.value = 780;
-      this.airFilter.Q.value = 0.55;
+      this.airFilter.frequency.value = 1250;
+      this.airFilter.Q.value = 0.62;
       this.airGain = ctx.createGain();
-      this.airGain.gain.value = 0.045;
+      this.airGain.gain.value = 0.055;
 
       this.noiseGain = ctx.createGain();
-      this.noiseGain.gain.value = 0.75;
+      this.noiseGain.gain.value = 0.82;
 
       // Slow (very slow) swell in the low-pass cutoff makes the bed breathe.
       this.lfo = ctx.createOscillator();
       this.lfo.type = "sine";
-      this.lfo.frequency.value = 0.065;
+      this.lfo.frequency.value = 0.072;
       this.lfoGain = ctx.createGain();
-      this.lfoGain.gain.value = 70;
+      this.lfoGain.gain.value = 105;
       this.lfo.connect(this.lfoGain);
       this.lfoGain.connect(this.noiseFilter.frequency);
 
@@ -142,7 +142,7 @@
     _scheduleBubbles() {
       this._stopBubbles();
       if (!this.enabled || !this.pageVisible) return;
-      const delay = 1800 + Math.random() * 3300;
+      const delay = 2600 + Math.random() * 4200;
       this.bubbleTimer = window.setTimeout(() => {
         this.bubbleTimer = 0;
         if (this.enabled && this.pageVisible) {
@@ -170,7 +170,7 @@
       osc.frequency.setValueAtTime(start, now);
       osc.frequency.exponentialRampToValueAtTime(start * (1.55 + Math.random() * 0.65), now + 0.09);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.022 + Math.random() * 0.018, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.013 + Math.random() * 0.012, now + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15 + Math.random() * 0.07);
       let last = gain;
       if (ctx.createStereoPanner) {

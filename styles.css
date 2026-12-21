@@ -4,7 +4,7 @@
   --ink-faint: rgba(235, 250, 246, 0.42);
   --accent: #ebd2a0;
   --accent-strong: #f5dfb5;
-  --deep: #052b33;
+  --deep: #0b292c;
   --glass-line: rgba(230, 252, 247, 0.17);
   --glass-fill: rgba(8, 37, 44, 0.42);
   --clock-color: #f4fbf8;
@@ -27,7 +27,7 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #032832;
+  background: #0b292c;
   overscroll-behavior: none;
 }
 
@@ -462,8 +462,8 @@ button {
   display: flex;
   flex-direction: column;
   width: min(392px, calc(100vw - 24px));
-  max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
-  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px);
   border: 1px solid rgba(225, 251, 245, 0.17);
   border-radius: 24px;
   background:
@@ -797,11 +797,29 @@ button {
 }
 
 .settings-footnote {
-  margin: 5px 0 0;
+  margin: 2px 0 0;
   color: rgba(230, 248, 243, 0.4);
   font-size: 10.5px;
   line-height: 1.6;
   letter-spacing: 0.03em;
+}
+
+.settings-version {
+  margin: 8px 0 0;
+  color: rgba(236, 211, 162, 0.68);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+}
+
+.settings-help {
+  margin: 5px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(233, 252, 248, 0.075);
+  color: rgba(231, 245, 235, 0.58);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.035em;
 }
 
 /* ---------- Curtain ---------- */
@@ -814,8 +832,8 @@ button {
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 70% 65% at 50% 35%, rgba(62, 128, 125, 0.3), transparent 70%),
-    linear-gradient(160deg, #083e47 0%, #042b35 52%, #021c25 100%);
+    radial-gradient(ellipse 70% 65% at 50% 35%, rgba(164, 174, 108, 0.22), transparent 70%),
+    linear-gradient(160deg, #2b5143 0%, #133b37 52%, #071f24 100%);
   color: #ebf5ef;
   text-align: center;
   transition: opacity 1s ease 0.08s, visibility 1s linear 0.08s;
@@ -828,7 +846,7 @@ button {
   left: 50%;
   width: 70vmin;
   height: 100vmin;
-  background: linear-gradient(115deg, transparent 30%, rgba(182, 244, 219, 0.07) 48%, transparent 68%);
+  background: linear-gradient(115deg, transparent 30%, rgba(245, 226, 166, 0.075) 48%, transparent 68%);
   transform: translateX(-50%) rotate(12deg);
   filter: blur(8px);
 }
@@ -875,6 +893,15 @@ body:not(.is-loading) .curtain {
   color: rgba(235, 250, 246, 0.6);
   font-size: clamp(11px, 2.8vmin, 14px);
   font-weight: 300;
+  letter-spacing: 0.24em;
+  padding-left: 0.24em;
+}
+
+.curtain-version {
+  margin: clamp(14px, 3vmin, 20px) 0 0;
+  color: rgba(236, 211, 162, 0.68);
+  font-size: clamp(9px, 2.4vmin, 11px);
+  font-weight: 500;
   letter-spacing: 0.24em;
   padding-left: 0.24em;
 }

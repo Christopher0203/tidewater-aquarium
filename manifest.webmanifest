@@ -1,8 +1,9 @@
 {
   "id": "./",
-  "name": "潮汐水族箱 · TIDEWATER",
+  "name": "潮汐水族箱 · 山溪篇 · TIDEWATER",
   "short_name": "潮汐水族箱",
-  "description": "一块会呼吸的写实水族箱，为 iPhone 横屏充电时刻设计。轻触投喂、搅动水流，让时间慢下来。",
+  "description": "一座可互动的山溪溪流缸：宽鳍鱲、马口鱼、高体鳑鲏、白云金丝与溪吻虾虎。轻触投一粒食，长按连续投喂，按住滑动引鱼跟随。",
+  "version": "2.0.0",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",
@@ -10,8 +11,8 @@
   "display": "standalone",
   "display_override": ["standalone", "fullscreen"],
   "orientation": "landscape",
-  "background_color": "#032832",
-  "theme_color": "#052b33",
+  "background_color": "#0b292c",
+  "theme_color": "#173c35",
   "categories": ["lifestyle", "entertainment"],
   "icons": [
     {

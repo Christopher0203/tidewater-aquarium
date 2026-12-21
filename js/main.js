@@ -96,6 +96,7 @@
   let wakeLockPending = false;
   let resizeTimer = 0;
   let lastClock = { main: "", period: "", sec: "", date: "", lunar: "" };
+  let lastStrikeFeedback = 0;
 
   let lunarFormatter = null;
   try {
@@ -250,7 +251,7 @@
   function defaultHintText() {
     return window.innerWidth < window.innerHeight
       ? "横置手机 · 展开完整的水族箱"
-      : "轻触水面投喂 · 拖动掠起水流";
+      : "轻触投一粒食 · 长按连续投喂 · 按住滑动引鱼跟随";
   }
 
   function showHint(duration, force) {
@@ -334,15 +335,13 @@
 
   /* ---------- Fish name tag ---------- */
 
-  function showFishTag(fish) {
+  function showFishTag(fish, noteText) {
     if (!fish) return;
     tagFish = fish;
     tagUntil = performance.now() + 2850;
-    let note;
-    if (fish.satiety > 0.82) note = "吃得饱饱的，正悠闲巡游";
-    else if (fish.curious > 0.1) note = "被你的手指吸引过来了";
-    else {
-      const notes = fish.spec.notes;
+    let note = noteText;
+    if (!note) {
+      const notes = fish.spec.strikeNotes || fish.spec.notes;
       note = notes[Math.floor(Math.random() * notes.length)];
     }
     els.fishTagName.textContent = fish.name;
@@ -370,7 +369,7 @@
     const minX = Math.min(126, W * 0.34);
     const maxX = Math.max(minX, W - 126);
     const x = Math.max(minX, Math.min(maxX, tagFish.x));
-    const y = Math.max(96, Math.min(H - 24, tagFish.y - tagFish.size * 0.58));
+    const y = Math.max(96, Math.min(H - 24, tagFish.y - tagFish.len * 0.58));
     els.fishTag.style.left = x.toFixed(1) + "px";
     els.fishTag.style.top = y.toFixed(1) + "px";
   }
@@ -459,11 +458,11 @@
 
   function triggerFeed() {
     if (!aq) return;
-    aq.feedBurst();
+    aq.dropCenterPellet();
     audio.plip(1);
     hideHint(true);
     wakeUI();
-    showToast("撒了一把鱼食，鱼群都游过来了");
+    showToast("投下一粒鱼食");
   }
 
   function localPoint(e) {
@@ -480,57 +479,42 @@
       }
       if (activePointer) return;
       const p = localPoint(e);
-      activePointer = {
-        id: e.pointerId,
-        startX: p.x,
-        startY: p.y,
-        lastX: p.x,
-        lastY: p.y,
-        moved: false
-      };
+      activePointer = { id: e.pointerId };
       try {
         els.canvas.setPointerCapture(e.pointerId);
       } catch (err) {
         // ignore
       }
       if (tagFish) hideFishTag();
+      aq.touchDown(p.x, p.y);
       if (e.cancelable) e.preventDefault();
     }, { passive: false });
 
     els.canvas.addEventListener("pointermove", function (e) {
       if (activePointer && e.pointerId === activePointer.id) {
         const p = localPoint(e);
-        const dx = p.x - activePointer.lastX;
-        const dy = p.y - activePointer.lastY;
-        if (Math.hypot(p.x - activePointer.startX, p.y - activePointer.startY) > 7) activePointer.moved = true;
-        if (activePointer.moved && (Math.abs(dx) + Math.abs(dy)) > 0.15) {
-          aq.disturb(p.x, p.y, dx, dy);
-        }
-        activePointer.lastX = p.x;
-        activePointer.lastY = p.y;
+        aq.touchMove(p.x, p.y);
         if (e.cancelable) e.preventDefault();
-      } else if (e.pointerType === "mouse") {
-        const p = localPoint(e);
-        els.canvas.style.cursor = aq.hitFish(p.x, p.y) ? "pointer" : "default";
       }
     }, { passive: false });
 
     function finishPointer(e, cancelled) {
       if (!activePointer || e.pointerId !== activePointer.id) return;
-      const a = activePointer;
       activePointer = null;
-      if (cancelled) return;
       if (e.cancelable) e.preventDefault();
-      if (a.moved) return;
-      const result = aq.handleTap(a.startX, a.startY);
-      if (result.type === "fish") {
-        showFishTag(result.fish);
-        audio.plip(0.55);
-      } else {
+      if (cancelled) {
+        aq.touchCancel();
+        return;
+      }
+      const p = localPoint(e);
+      const result = aq.touchUp(p.x, p.y);
+      if (result && result.type === "pellet") {
         audio.plip(1);
       }
-      hideHint(true);
-      wakeUI();
+      if (result && (result.type === "pellet" || result.type === "lureEnd")) {
+        hideHint(true);
+        wakeUI();
+      }
     }
 
     els.canvas.addEventListener("pointerup", function (e) {
@@ -540,7 +524,10 @@
       finishPointer(e, true);
     });
     els.canvas.addEventListener("lostpointercapture", function (e) {
-      if (activePointer && e.pointerId === activePointer.id) activePointer = null;
+      if (activePointer && e.pointerId === activePointer.id) {
+        activePointer = null;
+        aq.touchCancel();
+      }
     });
     els.canvas.addEventListener("contextmenu", function (e) {
       e.preventDefault();
@@ -640,10 +627,18 @@
     document.addEventListener("visibilitychange", function () {
       const visible = document.visibilityState === "visible";
       audio.setPageVisible(visible);
+      if (!visible) {
+        activePointer = null;
+        if (aq) aq.cancelInteraction();
+      }
       if (visible) {
         tickClock(true);
         if (prefs.keepAwake) requestWakeLock(false);
       }
+    });
+    window.addEventListener("blur", function () {
+      activePointer = null;
+      if (aq) aq.cancelInteraction();
     });
 
     bindTankInput();
@@ -685,6 +680,18 @@
     aq = new T.Aquarium(els.canvas, { onFirstFrame: reveal });
     aq.onMood = function (target) {
       document.body.classList.toggle("is-night", target > 0.55);
+    };
+    aq.onStrike = function (fish) {
+      const now = performance.now();
+      const quiet = now - lastStrikeFeedback > 300;
+      if (!aq.lure && (quiet || !tagFish)) showFishTag(fish);
+      if (quiet) audio.plip(0.5);
+      lastStrikeFeedback = now;
+    };
+    aq.onLureStart = function () {
+      hideHint(true);
+      wakeUI();
+      audio.plip(0.45);
     };
     aq.setAtmosphere(prefs.atmosphere, true);
     aq.onFrame = updateFishTag;

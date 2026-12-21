@@ -1,36 +1,50 @@
 # 潮汐水族箱 · TIDEWATER
 
-**当前版本：v5.0.0「写实溪流篇」 · 2026-12-21**  
-[版本记录 CHANGELOG](CHANGELOG.md) · [素材来源与授权 CREDITS](CREDITS.md) · [在线体验](https://christopher0203.github.io/tidewater-aquarium/) · [GitHub 仓库](https://github.com/Christopher0203/tidewater-aquarium)
+**当前版本：v6.0.0「清溪游速篇」 · 2026-12-21**  
+[版本记录 CHANGELOG](CHANGELOG.md) · [素材来源与授权 CREDITS](CREDITS.md) · [游速数据 SPEEDS](SPEEDS.md) · [在线体验](https://christopher0203.github.io/tidewater-aquarium/) · [GitHub 仓库](https://github.com/Christopher0203/tidewater-aquarium)
 
-一座可以互动的**写实山溪溪流缸**，加上一本 **36 种溪流生物的赛博图鉴**。主缸现在用真实水草造景缸摄影作为背景，5 种主缸鱼全部换成照片贴图；36 种鱼/虾的赛博图鉴保留，捕食动素重新做了逐鱼口部定位。
+一座可以互动的**写实山溪溪流缸**，加上一本 **36 种溪流生物的赛博图鉴**。主缸用干净的 Iwagumi 石景摄影做背景，鱼是照片贴图；36 个图鉴条目现在都有自己的 **巡游 BL/s** 与 **捕食冲刺 BL/s**。
 
-![主缸 · v5 写实溪流篇](screenshots/hero-day.png)
+![主缸 · v6 清溪游速篇](screenshots/hero-day.png)
 
 **赛博图鉴直达：** <https://christopher0203.github.io/tidewater-aquarium/atlas.html>
 
-## v5.0.0「写实溪流篇」更新
+## v6.0.0「清溪游速篇」更新
 
-- **主缸背景换成真实水草造景摄影**：[2021 IAPLC Time.jpg](https://commons.wikimedia.org/wiki/File:2021_IAPLC_Time.jpg)（Wikimedia Commons，作者 **조재선 / Cho Jaesun**，**CC BY-SA 3.0**）。裁切成 2560×1183、缩放并在运行时叠加暗角与 WebGL 摄影光影；原有手绘硬景、水草、光斑不再参与主缸画面，只在背景图片加载失败时作为 fallback。
-- **主缸 5 种 16 条鱼全部改用照片贴图**：白云金丝（图鉴 01）、高体鳑鲏（03）、宽鳍鱲（06）、溪吻虾虎（08）、马口鱼（14）。沿用 v2 的鱼群 AI、触摸状态机、捕食逻辑与 v3 的 WebGL 后处理；切片波改为 28 条，照片贴图由 `js/photo-fish.js` 绘制。照片贴图未就绪时仍可退回旧 `FishArt` 绘制。
-- **捕食动作重做**：
-  - 不再用悬空的黑色椭圆。改成对每种鱼逐条计算**真实嘴点**（从贴图前缘定位，另对中华鲟、长江鲟、白鲟、欧洲鳇、扁吻鱼等长吻/下位口鱼种手工校正），以及口部角度 `mouthAngle`。
-  - 嘴部开口改为**唇形张合**：深红色口腔渐变、上下唇线、唇边湿光与下颌褶线；体积更小、颜色更暖，不再读成“黑色圆洞”。
-  - 食物出现位置现在跟着真实嘴点，而不是包围盒估算点；张口幅度随物种捕食类型变化（`snap`、`gape`、`suck`、`graze` 等）。
-- **版本升级为 `v5.0.0`**：Service Worker 缓存改为 `tidewater-v5.0.0`，并把主缸背景图与 `photo-fish.js` 加入离线缓存。主缸启动画面底部新增背景摄影的署名/许可链接。
+### 1. 更干净的写实背景
 
-![捕食动素 · 亚洲龙鱼](screenshots/atlas-action.png)
+- 背景换成 Wikimedia Commons 的 [Iwagumi Scape.jpg](https://commons.wikimedia.org/wiki/File:Iwagumi_Scape.jpg)，作者 **Moritz Holzinger**，**CC BY-SA 3.0**（同时以 GFDL 等多重许可发布）。
+- 取原图上部 1452×671 的留白水体与岩组区域，放大输出为 2560×1183。新背景硬景/植物更少，且**没有自带的小鱼群**；上一版 IAPLC 摄影里的大量水草和静态小鱼不再遮挡主缸鱼。
+- 运行时继续叠加暗角与 WebGL 摄影光影；启动画面的署名链接、[CREDITS.md](CREDITS.md) 的「主缸背景」章节同步更新。
+- 背景图片加载失败时回退到 v4 的完整手绘溪流场景。
 
-## 赛博图鉴（36 个条目）
+### 2. 逐鱼游速：缓慢巡游 → 捕食冲刺
 
-- 34 种鱼 + 2 种虾：入门 5、中阶 8、进阶 4、国家一级 5、国家二级 10（另有唐鱼/白云金丝列在入门）、CITES 4。
-- 每个条目一张 640×320 RGBA 透明贴图、一套游姿与一套捕食动素；筛选、搜索、单卡「游姿 / 捕食」切换和「自动演示」都在。
-- `js/atlas.js` 中的 `SWIM` 有 14 种游姿原型，`FEED` 有 8 种捕食原型；`js/atlas-data.js` 逐条记录 `swimLabel`、`feedLabel`、`prey`、`preyKind`、**`mouth`（嘴点）** 与 `mouthAngle`。
-- 36 个嘴点不再共用 `mouthY` 比例；`catalog.json` 里每条都有 `mouth: [x, y]`（基于 640×320 贴图）以及口部角度。
-- 素材来源：Wikimedia Commons / iNaturalist 的 CC0、CC BY、CC BY-SA、CC BY-NC 等；[CREDITS.md](CREDITS.md) 列出每条的作者、许可与原始页面。科学插画（长江鲟、川陕哲罗鲑）、博物馆标本（白鲟）与同属近似种（缨口鳅类、多鳞白甲鱼、细鳞裂腹鱼）也都逐条注明。
-- 视频参考：6 段 Wikimedia Commons 开放许可片段用于核对游姿和捕食节奏（列在图鉴页尾）。其余条目没有同时满足物种对应与开放许可的视频，按照片与近缘类群的动作规律设计。
+- 36 个条目都新增了 `speed: { cruise, burst, basis }`，单位 **BL/s（体长/秒）**。
+- **36 个巡游值互不相同，36 个捕食值也互不相同**；图鉴卡片直接显示「游速 巡游 … · 捕食 … BL/s」，tooltip 里附数据依据，页脚链接到 [SPEEDS.md](SPEEDS.md)。
+- **图鉴**：非进食时的左右缓游由 `cruise` 分级，摆动频率与幅度都随速度变化；点「捕食」后，突进窗口从 feed 时间的 20–49% 收紧到 **20–38%**，突进距离按 `sqrt(burst)` 放大（0.65–1.55×），碰到舞台右缘自动限幅，然后滑回游位。
+- **主缸**：5 种鱼新增 `spec.cruiseBLs` / `spec.burstBLs` 并读取上表同一组数据。平时巡游速度 = `cruiseBLs × 体长`；捕食时目标速度提高到 `burst factor`（1.55–3.3× 基础巡游），冲完自然减速回巡游。无测速数据的旧 `spec.speed` 保留为 fallback。
+- 实测锚点包括：斑马鱼 Ucrit 18.0 BL/s、白云金丝 10.5–13.9、马口鱼 Ucrit 6.57–12.65、宽鳍鱲 burst 27、中华鲟幼鱼 Ucrit 4.32、稀有鮈鲫约 0.6 m/s、长薄鳅 Ucrit 121.65 cm/s。**没有该物种直接测量数据的，采用同科/同体型/同生态位参考，SPEEDS.md 中明确标为「参考估算」**，不是新实验数据。
+- **版本升级为 `v6.0.0`**：Service Worker 缓存改为 `tidewater-v6.0.0`，`SPEEDS.md` 加入离线缓存。
 
-![赛博图鉴](screenshots/atlas.png)
+![图鉴中的捕食口型与速度读数](screenshots/atlas-action.png)
+
+## 保留的 v5 特性
+
+- 主缸的 5 种 16 条鱼（白云金丝、高体鳑鲏、宽鳍鱲、溪吻虾虎、马口鱼）使用图鉴的照片贴图（01 / 03 / 06 / 08 / 14），保留鱼群 AI、轻触投喂、长按引鱼、28 条切片行进波与 WebGL 后处理。
+- 36 个图鉴条目、每条的透明贴图、14 种游姿原型、8 种捕食原型、筛选/搜索/单卡切换与自动演示都保留。
+- 口部已逐条重定位到真实嘴点（`mouth`、`mouthAngle`）；口型是唇形渐变、唇线与湿光，而不是黑色椭圆。
+
+| 分组 | 条目 | 数量 |
+| --- | --- | ---: |
+| 入门首选 | 白云金丝、斑马鱼、高体鳑鲏、黑尾大勾、黑壳虾（蓝型） | 5 |
+| 中阶经典 | 宽鳍鱲、光唇鱼（溪石斑）、溪吻虾虎、红鼻剪刀、宝莲灯、小精灵鱼、黑线飞狐、大和藻虾 | 8 |
+| 进阶挑战 | 马口鱼、网纹吸鳅、缨口鳅类、枝牙虾虎 | 4 |
+| 国家一级 · 镇缸巨兽 | 中华鲟、长江鲟、川陕哲罗鲑、扁吻鱼（新疆大头鱼）、白鲟 | 5 |
+| 国家二级 · 溪流精灵 | 胭脂鱼、秦岭细鳞鲑、花鳗鲡、多鳞白甲鱼、岩原鲤、稀有鮈鲫、长薄鳅、金线鲃、细鳞裂腹鱼、鲈鲤（另唐鱼即白云金丝列在入门） | 10 |
+| CITES 巨物 | 亚洲龙鱼、巨骨舌鱼、湄公河巨鲶、欧洲鳇 | 4 |
+
+保护等级只作为图鉴徽章；白鲟是 2022 年已宣布灭绝的赛博彩蛋。
 
 ## 主缸操作
 
@@ -44,14 +58,14 @@
 | 设置按钮 / `S` · `Esc` | 打开设置 · 关闭设置 |
 | 设置 → 互动 → WebGL 摄影 | 在 WebGL 摄影与手绘渲染之间切换；不支持 WebGL2 时自动回退 |
 
-其他：时钟、日期、农历、自动昼夜、程序化环境音（默认关闭）、屏幕常亮、PWA 离线安装、安全区与响应式布局。主缸鱼的移动 AI、鱼群、投喂与引鱼逻辑未改。
+其他：时钟、日期、农历、自动昼夜、程序化环境音（默认关闭）、屏幕常亮、PWA 离线安装、安全区与响应式布局。
 
 ## 立即在线体验
 
 - **主缸**：<https://christopher0203.github.io/tidewater-aquarium/>
 - **赛博图鉴**：<https://christopher0203.github.io/tidewater-aquarium/atlas.html>
 - **源码**：<https://github.com/Christopher0203/tidewater-aquarium>
-- **最新 Release**：<https://github.com/Christopher0203/tidewater-aquarium/releases/tag/v5.0.0>
+- **最新 Release**：<https://github.com/Christopher0203/tidewater-aquarium/releases/tag/v6.0.0>
 
 本地预览：
 
@@ -75,52 +89,53 @@ python3 -m http.server 8765
 
 ```text
 tidewater/
-├── index.html                 # 主缸（v5）
+├── index.html                 # 主缸（v6）
 ├── atlas.html                 # 赛博图鉴
 ├── atlas.css / styles.css      # 图鉴与主缸样式
-├── manifest.webmanifest       # PWA 元数据（v5.0.0）
-├── sw.js                      # 离线缓存 tidewater-v5.0.0
-├── VERSION                    # 5.0.0
+├── manifest.webmanifest       # PWA 元数据（v6.0.0）
+├── sw.js                      # 离线缓存 tidewater-v6.0.0
+├── VERSION                    # 6.0.0
 ├── CHANGELOG.md
 ├── CREDITS.md                 # 贴图、视频与主缸背景的来源/授权
+├── SPEEDS.md                  # 36 条游速数据、实测锚点与参考估算说明
 ├── README.md
 ├── js/
-│   ├── species.js             # 旧主缸手绘美术（现为 fallback）
-│   ├── atlas-data.js          # 36 条图鉴数据（含 mouth / mouthAngle / 信用元数据）
+│   ├── species.js             # 主缸 5 种鱼的 AI 数据（cruiseBLs / burstBLs）
+│   ├── atlas-data.js          # 36 条图鉴数据（mouth / mouthAngle / speed）
 │   ├── photo-fish.js          # v5 主缸照片贴图鱼的绘制
 │   ├── photo.js               # WebGL2 摄影后处理
-│   ├── aquarium.js            # 主缸场景/鱼群 AI/触摸状态机
+│   ├── aquarium.js            # 主缸速度、鱼群 AI、触摸状态机
 │   ├── audio.js               # 程序化溪流环境音
 │   ├── main.js                # 主缸时钟、设置、输入
-│   └── atlas.js               # 36 条游姿/捕食动素与图鉴 UI
+│   └── atlas.js               # 游速动效、捕食动素与图鉴 UI
 ├── assets/
-│   ├── background/stream-tank.jpg  # 2021 IAPLC Time（CC BY-SA 3.0）裁切版
+│   ├── background/stream-tank.jpg  # Iwagumi Scape（CC BY-SA 3.0）裁切版
 │   └── atlas/                 # 01.png … 36.png（640×320 RGBA）+ catalog.json
 ├── icons/
 └── screenshots/
 ```
 
-## 版本规则与验证
+## 验证记录
 
-- 版本号：`5.0.0`（写实溪流）→ `4.0.0`（赛博图鉴）→ `3.0.0`（WebGL 摄影）→ `2.0.0`（山溪溪流缸）→ `1.0.0`（海水初版）。每次更新同步 `VERSION`、manifest、SW 缓存名、界面版本号、README、CHANGELOG，推送 `main`，打标签并创建 GitHub Release。
-- **已验证（无头 Chromium，844×390 @2x）**：
-  - 主缸背景加载（`photoBackdropReady`）、5 张主缸鱼照片贴图加载（`PhotoFish.ready()`）且 16 条鱼仍在；
-  - 轻触生成 1 粒鱼食并触发捕食；长按 650ms 进入 lure、滑动后松手正常结束；
-  - 图鉴 36 张图、筛选/搜索、自动演示与单卡捕食→回游通过；
-  - 主缸 WebGL 摄影默认开启，背景 + 照片鱼 + 16 鱼同时运行约 64.5fps（本机无头 Chromium 硬件加速路径）；
-  - v5 离线缓存包含背景图、`photo-fish.js`、图鉴页与 36 张 PNG；断网后主缸与图鉴都能加载；
-  - 主缸按钮与时钟不重叠（8 个横竖屏尺寸），设置面板开合正常。
-- **尚未验证**：真实 iPhone / Safari 的屏幕常亮、音频解锁、软着色器、长屏布局；图鉴在 1440 宽为 4 列、390 宽为 1 列。
+- **v6（无头 Chromium，844×390 @2x）**
+  - 36 个 `cruise` 键 = 36，36 个 `burst` 键 = 36，全部不重复；36 张卡片都有速度读数。
+  - 全 36 条触发捕食：0 条锚点缺失、0 个页面错误；新的 `lungeFor` 限幅后最大突进不越过 640px 舞台右缘。
+  - 主缸 5 个种的 `cruiseBLs / burstBLs` 互不相同；轻触生成 1 粒鱼食并触发捕食；长按 650ms 进入引鱼，滑动后松手释放正常。
+  - 捕食时实测（无头抽样）最大瞬时速度 / 基础巡游约 **3.2×**（宽鳍鱲）；捕食结束后回落到巡游。
+  - 新背景 2560×1183 加载，照片贴图鱼 16 条保留；无横向溢出、设置面板开合正常。
+  - 离线缓存 60 项，包含 `SPEEDS.md`；断网后主缸与图鉴都可加载。
+- **v5**：照片贴图主缸、IAPLC 摄影背景、36 个嘴点重定位、捕食口型与离线/线上回归。
+- **v4**：图鉴 36 张图加载、筛选/搜索、自动演示、单卡「捕食」→ 回游。
+- **尚未验证**：真实 iPhone / Safari 的屏幕常亮、音频解锁、软着色器与长屏布局。
 
 ## 已知边界
 
-- v5 仍是「照片贴图 + Canvas 2D 切片动素 + WebGL 摄影后处理」，不是全 3D 或逐帧动画。
-- 主缸背景来自一张真实的 IAPLC 水草造景缸照片，照片自身包含少量静态小鱼、岩石与水草；这些属于照片内容，不会游动。主缸自己的 16 条鱼是照片贴图并会游动。
-- 背景派生图按 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 使用；原作者与出处见 [CREDITS.md](CREDITS.md)。
-- 3 个图鉴条目使用了同属/同类参考；19/20 为科学插画、22 为博物馆标本、35 为野外个体照。少数素材为 CC BY-NC。
-- 视频只找到 6 段可直接使用的 Commons 开放许可片段；并非所有 36 种都有对应视频。
-- 图鉴与主缸分开：主缸是 5 种 16 条；图鉴是 36 个条目的演员表。
-- 背景图片加载失败或未就绪时会自动回退到 v4 的完整程序化溪流场景。
+- v6 的捕食速度是「巡航 → 冲刺 → 回游」的分级演示，不是对每个物种的 1:1 物理模拟；图鉴卡片的日常左右缓游是在 640px 舞台内的慢放表达，实际 BL/s 数值由 [SPEEDS.md](SPEEDS.md) 给出。
+- 实测锚点只有一部分物种（斑马鱼、白云金丝、马口鱼、宽鳍鱲、中华鲟、稀有鮈鲫、长薄鳅等）；其余为同科/同体型/同生态位的**参考估算**，不应视为该物种的唯一测量值。
+- v6 仍是「照片贴图 + Canvas 2D 切片动素 + WebGL 摄影后处理」，不是 3D；主缸是 5 种 16 条，图鉴是 36 个条目的演员表。
+- 主缸背景是真实的 Iwagumi 造景摄影（无静态鱼），派生背景按 CC BY-SA 3.0 使用；作者与出处见 [CREDITS.md](CREDITS.md)。
+- 3 个图鉴条目使用同属/同类参考；19/20 为科学插画、22 为博物馆标本、35 为野外个体照。少数素材为 CC BY-NC，本非商业项目按许可使用。
+- 视频参考仍为 6 段 Wikimedia Commons 开放许可片段，并非所有 36 种都有对应视频。
 
 ---
 

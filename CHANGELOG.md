@@ -2,6 +2,23 @@
 
 本项目采用语义化版本 `MAJOR.MINOR.PATCH`。每次发布都会同步更新应用内版本号、`VERSION`、`manifest.webmanifest`、Service Worker 缓存名、本文件，以及 GitHub 的 `vX.Y.Z` 标签和 Release。
 
+## [6.0.0] — 2026-12-21 · 清溪游速篇
+
+### 主缸背景换干净的 Iwagumi 石景
+- 背景换成 Wikimedia Commons 的 [Iwagumi Scape.jpg](https://commons.wikimedia.org/wiki/File:Iwagumi_Scape.jpg)（作者 Moritz Holzinger，CC BY-SA 3.0 / GFDL 多重许可）；取上部 1452×671 的留白水体和石景，放大并输出 2560×1183。
+- 相比 v5 的 IAPLC 摄影，新背景硬景/植物更少、没有自带的小鱼群，鱼在游动时更容易看清。背景加载失败时仍回退到 v4 旧手绘场景。
+- 启动画面、README、CREDITS 的背景署名同步更新为 Moritz Holzinger / CC BY-SA 3.0。
+
+### 逐鱼游速：日常巡游与捕食冲刺
+- 36 个图鉴条目新增 `speed: { cruise, burst, basis }`（单位 BL/s，体长/秒）。36 个巡游值和 36 个捕食值全部互不相同。
+- 实测锚点包括斑马鱼 Ucrit 18.0、白云金丝 10.5–13.9、马口鱼 6.57–12.65、宽鳍鱲 burst 27、中华鲟幼鱼 4.32、稀有鮈鲫约 0.6 m/s、长薄鳅 121.65 cm/s；无直接数据的物种按同科/同体型/同生态位参考，并在 [SPEEDS.md](SPEEDS.md) 标明「参考估算」。
+- 图鉴：日常左右缓游由 `cruise` 分级（摆动频率与幅度都随速度变化）；「捕食」的突进窗口从 20–49% 收紧到 20–38%，突进距离按 `sqrt(burst)` 放大（0.65–1.55×），碰到舞台右缘时自动限幅。
+- 主缸：`spec.cruiseBLs` / `spec.burstBLs` 读取同一组 5 种鱼的数据；平时巡游按 `cruiseBLs × 体长`，捕食时速度目标提高到 `burst factor`，冲完自然减速回巡游。无测速数据的旧 `spec.speed` 保留为 fallback。
+- 图鉴卡片新增「游速 巡游 ... · 捕食 ... BL/s」读数与依据 tooltip，页脚新增「游速数据」链接。
+
+### 版本
+- `VERSION`、manifest、界面版本号升级为 `6.0.0`；Service Worker 缓存名 `tidewater-v6.0.0`，并把 `SPEEDS.md` 加入离线缓存。
+
 ## [5.0.0] — 2026-12-21 · 写实溪流篇
 
 ### 主缸写实化

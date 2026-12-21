@@ -1,4 +1,4 @@
-/* TIDEWATER v5.0.0 — 写实溪流篇
+/* TIDEWATER v6.0.0 — 清溪游速篇
    Stream-tank fish species and original high-resolution procedural artwork.
 
    Each fish is painted once into a 1024×512 offscreen sprite. At runtime the sprite is
@@ -19,6 +19,8 @@
       length: 82,
       size: 82,
       speed: 44,
+      cruiseBLs: 1.04,
+      burstBLs: 27,
       waveHz: 2.15,
       tailWag: 0.5,
       group: "mid",
@@ -35,6 +37,8 @@
       length: 96,
       size: 96,
       speed: 38,
+      cruiseBLs: 1.18,
+      burstBLs: 9.6,
       waveHz: 1.75,
       tailWag: 0.5,
       group: "mid",
@@ -51,6 +55,8 @@
       length: 55,
       size: 55,
       speed: 30,
+      cruiseBLs: 0.72,
+      burstBLs: 8,
       waveHz: 2.1,
       tailWag: 0.42,
       group: "mid",
@@ -67,6 +73,8 @@
       length: 30,
       size: 30,
       speed: 45,
+      cruiseBLs: 1.12,
+      burstBLs: 12,
       waveHz: 3.7,
       tailWag: 0.58,
       group: "school",
@@ -83,6 +91,8 @@
       length: 45,
       size: 45,
       speed: 22,
+      cruiseBLs: 0.34,
+      burstBLs: 5.6,
       waveHz: 1.85,
       tailWag: 0.35,
       group: "benthic",

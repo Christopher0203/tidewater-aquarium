@@ -1,4 +1,4 @@
-/* TIDEWATER v5.0.0 — photo-textured fish for the main tank.
+/* TIDEWATER v6.0.0 — photo-textured fish for the main tank.
    The five main-tank species now use the same photo-derived sprites as the
    atlas. Their AI, feeding state machine and positions stay untouched; only
    the renderer changes. If a texture is not ready, FishArt.draw is the fallback. */

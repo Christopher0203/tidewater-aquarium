@@ -1,4 +1,4 @@
-/* TIDEWATER v5.0.0 — 写实溪流篇
+/* TIDEWATER v6.0.0 — 清溪游速篇
    A stream-tank biotope: rounded river stones, leaf litter, driftwood, Vallisneria,
    Cryptocoryne and Anubias. Fish bend and undulate, hover upstream, dart for food,
    and follow a finger-held lure. All scene art is painted procedurally with Canvas 2D. */
@@ -1119,6 +1119,7 @@
             eatCount: 0,
             phase: rng() * TAU
           };
+          const baseSpeed = this._speedBase(f);
           if (f.benthic) {
             f.perch = this.perches[gobyIndex % this.perches.length];
             gobyIndex++;
@@ -1133,7 +1134,7 @@
             const rr = Math.sqrt(rng()) * Math.min(W * 0.085, H * 0.14);
             f.x = this.schoolCenter.x + Math.cos(a) * rr;
             f.y = this.schoolCenter.y + Math.sin(a) * rr * 0.68;
-            f.vx = -spec.speed * scale * 0.3;
+            f.vx = -baseSpeed * 0.3;
             f.vy = (rng() - 0.5) * 6 * scale;
             f.angle = Math.atan2(f.vy, f.vx);
           } else {
@@ -1141,7 +1142,7 @@
             const p = arr[i % arr.length] || [0.5, 0.4];
             f.x = p[0] * W + (rng() - 0.5) * W * 0.045;
             f.y = p[1] * H + (rng() - 0.5) * H * 0.035;
-            f.vx = -spec.speed * scale * 0.25;
+            f.vx = -baseSpeed * 0.25;
             f.vy = (rng() - 0.5) * 5 * scale;
             f.angle = Math.atan2(f.vy, f.vx);
           }
@@ -1260,6 +1261,16 @@
       return !!(this.lure && this.lure.life > 0);
     }
 
+    _speedBase(f) {
+      if (f.spec.cruiseBLs != null) return f.spec.cruiseBLs * f.len;
+      return f.spec.speed * this.scale;
+    }
+
+    _burstFactor(f) {
+      if (f.spec.burstBLs == null) return 1.85;
+      return 1.55 + 0.95 * clamp(Math.sqrt(f.spec.burstBLs / 8), 0.6, 1.8);
+    }
+
     _mouth(f) {
       const px = f.x + Math.cos(f.angle) * (f.metrics.noseLocal * f.size);
       const py = f.y + Math.sin(f.angle) * (f.metrics.noseLocal * f.size);
@@ -1355,15 +1366,21 @@
       const sy = this.sandTop;
 
       if (f.strikeT > 0) {
-        // The lunge: keep momentum, add a final forward push, no new target.
+        // The lunge: accelerate to this species' feeding burst speed for the
+        // short strike window, then coast out. Base cruise speeds come from
+        // spec.cruiseBLs, so every species differs here as it does at rest.
         const sp = Math.hypot(f.vx, f.vy);
-        if (sp > 1) {
-          const push = 52 * scale * dt;
-          f.vx += (f.vx / sp) * push;
-          f.vy += (f.vy / sp) * push;
+        const burst = this._speedBase(f) * this._burstFactor(f);
+        if (sp > 0.5) {
+          const k = Math.min(1, dt * 12);
+          f.vx += (f.vx / sp * burst - f.vx) * k;
+          f.vy += (f.vy / sp * burst - f.vy) * k;
+        } else {
+          f.vx += Math.cos(f.angle) * burst * dt * 8;
+          f.vy += Math.sin(f.angle) * burst * dt * 8;
         }
-        f.vx *= Math.exp(-dt * 0.9);
-        f.vy *= Math.exp(-dt * 0.9);
+        f.vx *= Math.exp(-dt * 0.35);
+        f.vy *= Math.exp(-dt * 0.35);
         return;
       }
 
@@ -1429,7 +1446,8 @@
       let dx = target.x - f.x;
       let dy = target.y - f.y;
       const d = Math.max(1, Math.hypot(dx, dy));
-      let speed = f.spec.speed * scale * (0.8 + 0.17 * Math.sin(t * 0.42 + f.phase));
+      const baseSpeed = this._speedBase(f);
+      let speed = baseSpeed * (0.8 + 0.17 * Math.sin(t * 0.42 + f.phase));
       speed *= speedMul;
       if (mode === "food") speed *= f.satiety > 0.95 ? 0.82 : 1;
       if (d < f.len * 0.22) speed *= 0.38;
@@ -1445,7 +1463,7 @@
       if (f.x < leftLimit) dvx += (leftLimit - f.x) * 4;
       if (f.x > rightLimit) dvx -= (f.x - rightLimit) * 4;
       const dvLen = Math.hypot(dvx, dvy);
-      const maxSpeed = speedMul * f.spec.speed * scale * 1.5 + 14 * scale;
+      const maxSpeed = speedMul * baseSpeed * 1.5 + 14 * scale;
       if (dvLen > maxSpeed) {
         dvx *= maxSpeed / dvLen;
         dvy *= maxSpeed / dvLen;
@@ -1532,7 +1550,7 @@
         }
 
         const sp = Math.hypot(f.vx, f.vy);
-        const ratio = sp / (f.spec.speed * scale);
+        const ratio = sp / this._speedBase(f);
         const vigTarget = clamp(f.strikeT > 0 ? 1.35 : ratio * 0.86 + 0.17, 0.26, 1.4);
         const prevVig = f.tailVigor;
         f.tailVigor += (vigTarget - f.tailVigor) * Math.min(1, dt * 4.2);
@@ -1571,12 +1589,17 @@
       const sy = this.sandTop;
       if (f.strikeT > 0) {
         const sp = Math.hypot(f.vx, f.vy);
+        const burst = this._speedBase(f) * (this._burstFactor(f) + 0.5);
         if (sp > 0.5) {
-          f.vx += (f.vx / sp) * 58 * scale * dt;
-          f.vy += (f.vy / sp) * 58 * scale * dt;
+          const k = Math.min(1, dt * 12);
+          f.vx += (f.vx / sp * burst - f.vx) * k;
+          f.vy += (f.vy / sp * burst - f.vy) * k;
+        } else {
+          f.vx += Math.cos(f.angle) * burst * dt * 8;
+          f.vy += Math.sin(f.angle) * burst * dt * 8;
         }
-        f.vx *= Math.exp(-dt * 1.2);
-        f.vy *= Math.exp(-dt * 1.2);
+        f.vx *= Math.exp(-dt * 0.8);
+        f.vy *= Math.exp(-dt * 0.8);
         chasing[index] = null;
         return;
       }
@@ -1594,7 +1617,7 @@
         let dx = target.x - f.x;
         let dy = target.y - f.y;
         const d = Math.max(1, Math.hypot(dx, dy));
-        const speed = f.spec.speed * scale * 2.15 * (0.82 + 0.18 * Math.sin(t * 0.7 + f.phase));
+        const speed = this._speedBase(f) * 2.15 * (0.82 + 0.18 * Math.sin(t * 0.7 + f.phase));
         let dvx = (dx / d) * speed;
         let dvy = (dy / d) * speed;
         const k = 1 - Math.exp(-3.1 * dt);

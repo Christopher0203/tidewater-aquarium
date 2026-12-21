@@ -129,6 +129,7 @@
       : "";
     const author = (e.credit.author || "Wikimedia Commons 上传者");
     const feedNote = FEED[e.feed] ? FEED[e.feed].note : "";
+    const sp = e.speed || { cruise: 0.6, burst: 6, basis: "" };
 
     card.innerHTML =
       '<div class="card-head"><span class="card-num">NO. ' + pad2(e.num) + "</span>" + chips + "</div>" +
@@ -141,6 +142,7 @@
         '<p class="latin">' + e.latin + "</p>" +
         '<p class="profile">' + e.profile + "</p>" +
         '<p class="facts"><span><b>成体</b> ' + e.size + '</span><span><b>水温</b> ' + e.temp + "</span></p>" +
+        '<p class="speed-line" title="巡游 → 捕食冲刺，单位 BL/s（体长/秒）。依据：' + sp.basis + '"><span class="speed-key">游速</span> 巡游 <b>' + sp.cruise + '</b> · 捕食 <b>' + sp.burst + '</b> <span class="speed-unit">BL/s</span></p>' +
         standin +
         '<div class="motions">' +
           '<div class="motion-row"><span class="motion-key">游姿</span><strong>' + e.swimLabel + "</strong><small>" + e.swimNote + "</small></div>" +
@@ -174,6 +176,8 @@
       btnSwim: card.querySelector('[data-act="swim"]'),
       btnFeed: card.querySelector('[data-act="feed"]')
     };
+    card.dataset.cruise = String(sp.cruise);
+    card.dataset.burst = String(sp.burst);
     actor.img.decoding = "async";
     actor.img.onload = function () { actor.ready = true; loaded += 1; afterAssetLoad(); };
     actor.img.onerror = function () { actor.ready = false; loaded += 1; afterAssetLoad(); };
@@ -298,7 +302,19 @@
   function targetFor(actor) {
     const e = actor.entry, f = FEED[e.feed];
     const m = restMouth(actor);
-    return { x: Math.min(W - 18, m.x + 29), y: clamp(m.y + f.vOffset, 18, H - 16) };
+    return { x: clamp(m.x + lungeFor(actor, f) + 3, 16, W - 18), y: clamp(m.y + f.vOffset, 18, H - 16) };
+  }
+
+  function speedBurstFactor(actor) {
+    const sp = actor.entry.speed || { burst: 6 };
+    return clamp(Math.sqrt(sp.burst / 8), 0.65, 1.55);
+  }
+
+  function lungeFor(actor, feed) {
+    // Leave room for the mouth to stay inside the 640px stage: fast ambush
+    // species (e.g. Zacco) would otherwise finish their boosted lunge off-canvas.
+    const room = Math.max(8, W - 18 - restMouth(actor).x);
+    return Math.min(feed.lunge * speedBurstFactor(actor), room);
   }
 
   function drawPrey(c, kind, x, y, alpha, t, entry) {
@@ -449,6 +465,8 @@
 
   function drawActor(actor, t, dt) {
     const e = actor.entry, s = SWIM[e.swim], f = FEED[e.feed];
+    const speed = e.speed || { cruise: 0.6, burst: 6 };
+    const cruiseK = clamp(speed.cruise / 0.6, 0.15, 2.5);
     const b = e.box;
     const bx = b[0] * W, by = b[1] * H, bw = b[2] * W, bh = b[3] * H;
     const c = actor.ctx;
@@ -458,9 +476,10 @@
     const feeding = actor.state === "feed";
     if (feeding) {
       feedT = clamp((t - actor.feedStart) / f.seconds, 0, 1);
-      const lungeOut = smoothstep(0.19, 0.49, feedT);
+      const lungeOut = smoothstep(0.20, 0.38, feedT);
       const recover = smoothstep(0.66, 1.0, feedT);
-      offX = feedT < 0.19 ? -5 * smoothstep(0, 0.19, feedT) : f.lunge * lungeOut * (1 - recover) - 5 * (1 - smoothstep(0, 0.19, feedT));
+      const lunge = lungeFor(actor, f);
+      offX = feedT < 0.20 ? -5 * smoothstep(0, 0.20, feedT) : lunge * lungeOut * (1 - recover) - 5 * (1 - smoothstep(0, 0.20, feedT));
       offY = f.vOffset * 0.24 * lungeOut * (1 - recover);
       tilt = f.tilt * smoothstep(0.14, 0.32, feedT) * (1 - smoothstep(0.66, 0.9, feedT));
       mouthOpen = smoothstep(0.29, 0.39, feedT) * (1 - smoothstep(0.57, 0.69, feedT));
@@ -468,7 +487,9 @@
     } else {
       const bob = Math.sin(t * TAU * s.freq + actor.seed * 7) * s.bob;
       offY = s.lane + bob;
-      offX = Math.sin(t * 0.24 + actor.seed * 5.3) * (s.lane > 20 ? 1.8 : 4.2);
+      const swayRate = 0.24 * (0.5 + 0.9 * cruiseK);
+      const swayAmp = 4.2 * (0.6 + 1.0 * cruiseK);
+      offX = Math.sin(t * swayRate + actor.seed * 5.3) * swayAmp;
       tilt = Math.sin(t * 0.52 + actor.seed * 4) * s.tilt;
       if (s.hop) {
         const hp = ((t / (s.hopPeriod || 4) + actor.seed) % 1 + 1) % 1;

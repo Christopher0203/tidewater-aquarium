@@ -1,4 +1,4 @@
-/* TIDEWATER v5.0.0 · 赛博图鉴 · field-atlas stylesheet */
+/* TIDEWATER v6.0.0 · 清溪游速篇 · field-atlas stylesheet */
 :root {
   color-scheme: dark;
   --bg: #06191d;
@@ -404,6 +404,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .facts { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 10px; color: var(--faint); font-size: 10.5px; letter-spacing: 0.05em; }
 .facts span { display: inline-flex; align-items: baseline; gap: 5px; }
 .facts b { color: var(--muted); font-weight: 500; font-size: 9.5px; }
+.speed-line { margin: -2px 0 10px; color: var(--faint); font-size: 10px; letter-spacing: 0.045em; font-variant-numeric: tabular-nums; cursor: help; }
+.speed-line .speed-key { color: var(--gold-soft); margin-right: 7px; font-size: 9px; letter-spacing: 0.2em; }
+.speed-line b { color: var(--ink); font-weight: 500; }
+.speed-line .speed-unit { margin-left: 2px; opacity: 0.6; letter-spacing: 0.08em; }
 .standin-note { margin: -4px 0 9px; color: rgba(230, 201, 149, 0.55); font-size: 9.5px; line-height: 1.55; }
 
 .motions { border-top: 1px solid rgba(228, 249, 239, 0.07); }

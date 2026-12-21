@@ -38,7 +38,12 @@ window.TIDEWATER_ATLAS = [
       0.894,
       0.146
     ],
-    "mouthAngle": 8
+    "mouthAngle": 8,
+    "speed": {
+      "cruise": 1.12,
+      "burst": 12.0,
+      "basis": "实测 Ucrit 10.5–13.9"
+    }
   },
   {
     "num": 2,
@@ -79,7 +84,12 @@ window.TIDEWATER_ATLAS = [
       0.894,
       0.167
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 1.48,
+      "burst": 18.0,
+      "basis": "实测 Ucrit 18.0"
+    }
   },
   {
     "num": 3,
@@ -120,7 +130,12 @@ window.TIDEWATER_ATLAS = [
       0.924,
       0.714
     ],
-    "mouthAngle": 4
+    "mouthAngle": 4,
+    "speed": {
+      "cruise": 0.72,
+      "burst": 8.0,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 4,
@@ -161,7 +176,12 @@ window.TIDEWATER_ATLAS = [
       0.86,
       0.716
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.64,
+      "burst": 7.3,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 5,
@@ -202,7 +222,12 @@ window.TIDEWATER_ATLAS = [
       0.921,
       0.418
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.1,
+      "burst": 4.0,
+      "basis": "虾类尾扇弹逃参考"
+    }
   },
   {
     "num": 6,
@@ -243,7 +268,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.556
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 1.04,
+      "burst": 27.0,
+      "basis": "实测 burst 27"
+    }
   },
   {
     "num": 7,
@@ -284,7 +314,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.646
     ],
-    "mouthAngle": 8
+    "mouthAngle": 8,
+    "speed": {
+      "cruise": 0.76,
+      "burst": 8.7,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 8,
@@ -325,7 +360,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.452
     ],
-    "mouthAngle": 8
+    "mouthAngle": 8,
+    "speed": {
+      "cruise": 0.34,
+      "burst": 5.6,
+      "basis": "虾虎科参考"
+    }
   },
   {
     "num": 9,
@@ -366,7 +406,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.46
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.86,
+      "burst": 8.4,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 10,
@@ -407,7 +452,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.557
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.61,
+      "burst": 6.6,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 11,
@@ -448,7 +498,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.258
     ],
-    "mouthAngle": 16
+    "mouthAngle": 16,
+    "speed": {
+      "cruise": 0.24,
+      "burst": 4.2,
+      "basis": "甲鲶科参考"
+    }
   },
   {
     "num": 12,
@@ -489,7 +544,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.687
     ],
-    "mouthAngle": 16
+    "mouthAngle": 16,
+    "speed": {
+      "cruise": 0.81,
+      "burst": 7.8,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 13,
@@ -530,7 +590,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.617
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.08,
+      "burst": 3.2,
+      "basis": "虾类尾扇弹逃参考"
+    }
   },
   {
     "num": 14,
@@ -571,7 +636,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.467
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 1.18,
+      "burst": 9.6,
+      "basis": "实测 Ucrit 6.57–12.65"
+    }
   },
   {
     "num": 15,
@@ -612,7 +682,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.566
     ],
-    "mouthAngle": 12
+    "mouthAngle": 12,
+    "speed": {
+      "cruise": 0.18,
+      "burst": 3.8,
+      "basis": "平鳍鳅参考"
+    }
   },
   {
     "num": 16,
@@ -653,7 +728,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.58
     ],
-    "mouthAngle": 12
+    "mouthAngle": 12,
+    "speed": {
+      "cruise": 0.21,
+      "burst": 3.5,
+      "basis": "平鳍鳅参考"
+    }
   },
   {
     "num": 17,
@@ -694,7 +774,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.653
     ],
-    "mouthAngle": 10
+    "mouthAngle": 10,
+    "speed": {
+      "cruise": 0.31,
+      "burst": 5.0,
+      "basis": "虾虎科参考"
+    }
   },
   {
     "num": 18,
@@ -735,7 +820,12 @@ window.TIDEWATER_ATLAS = [
       0.89,
       0.62
     ],
-    "mouthAngle": 22
+    "mouthAngle": 22,
+    "speed": {
+      "cruise": 0.45,
+      "burst": 4.32,
+      "basis": "实测幼鲟 Ucrit 4.32"
+    }
   },
   {
     "num": 19,
@@ -776,7 +866,12 @@ window.TIDEWATER_ATLAS = [
       0.87,
       0.62
     ],
-    "mouthAngle": 22
+    "mouthAngle": 22,
+    "speed": {
+      "cruise": 0.39,
+      "burst": 3.9,
+      "basis": "鲟科参考"
+    }
   },
   {
     "num": 20,
@@ -817,7 +912,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.547
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.92,
+      "burst": 15.0,
+      "basis": "鲑科参考"
+    }
   },
   {
     "num": 21,
@@ -858,7 +958,12 @@ window.TIDEWATER_ATLAS = [
       0.95,
       0.47
     ],
-    "mouthAngle": 6
+    "mouthAngle": 6,
+    "speed": {
+      "cruise": 0.56,
+      "burst": 6.5,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 22,
@@ -899,7 +1004,12 @@ window.TIDEWATER_ATLAS = [
       0.66,
       0.59
     ],
-    "mouthAngle": 8
+    "mouthAngle": 8,
+    "speed": {
+      "cruise": 0.29,
+      "burst": 2.8,
+      "basis": "匙吻鲟科参考"
+    }
   },
   {
     "num": 23,
@@ -940,7 +1050,12 @@ window.TIDEWATER_ATLAS = [
       0.772,
       0.683
     ],
-    "mouthAngle": 28
+    "mouthAngle": 28,
+    "speed": {
+      "cruise": 0.42,
+      "burst": 4.8,
+      "basis": "亚口鱼科参考"
+    }
   },
   {
     "num": 24,
@@ -981,7 +1096,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.469
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.82,
+      "burst": 11.0,
+      "basis": "鲑科参考"
+    }
   },
   {
     "num": 25,
@@ -1022,7 +1142,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.407
     ],
-    "mouthAngle": 8
+    "mouthAngle": 8,
+    "speed": {
+      "cruise": 0.28,
+      "burst": 4.1,
+      "basis": "鳗鲡科参考"
+    }
   },
   {
     "num": 26,
@@ -1063,7 +1188,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.571
     ],
-    "mouthAngle": 14
+    "mouthAngle": 14,
+    "speed": {
+      "cruise": 0.66,
+      "burst": 7.0,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 27,
@@ -1104,7 +1234,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.495
     ],
-    "mouthAngle": 16
+    "mouthAngle": 16,
+    "speed": {
+      "cruise": 0.51,
+      "burst": 5.2,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 28,
@@ -1145,7 +1280,12 @@ window.TIDEWATER_ATLAS = [
       0.947,
       0.441
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.96,
+      "burst": 13.5,
+      "basis": "实测 Ucrit≈0.6 m/s"
+    }
   },
   {
     "num": 29,
@@ -1186,7 +1326,12 @@ window.TIDEWATER_ATLAS = [
       0.957,
       0.451
     ],
-    "mouthAngle": 16
+    "mouthAngle": 16,
+    "speed": {
+      "cruise": 0.58,
+      "burst": 5.8,
+      "basis": "实测 Ucrit 121.65 cm/s"
+    }
   },
   {
     "num": 30,
@@ -1227,7 +1372,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.717
     ],
-    "mouthAngle": 22
+    "mouthAngle": 22,
+    "speed": {
+      "cruise": 0.16,
+      "burst": 2.2,
+      "basis": "洞穴鱼参考"
+    }
   },
   {
     "num": 31,
@@ -1268,7 +1418,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.371
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.54,
+      "burst": 6.0,
+      "basis": "裂腹鱼参考"
+    }
   },
   {
     "num": 32,
@@ -1309,7 +1464,12 @@ window.TIDEWATER_ATLAS = [
       0.96,
       0.559
     ],
-    "mouthAngle": 0
+    "mouthAngle": 0,
+    "speed": {
+      "cruise": 0.79,
+      "burst": 8.8,
+      "basis": "同科/同体型参考"
+    }
   },
   {
     "num": 33,
@@ -1350,7 +1510,12 @@ window.TIDEWATER_ATLAS = [
       0.962,
       0.564
     ],
-    "mouthAngle": -12
+    "mouthAngle": -12,
+    "speed": {
+      "cruise": 0.52,
+      "burst": 7.2,
+      "basis": "骨舌鱼参考"
+    }
   },
   {
     "num": 34,
@@ -1391,7 +1556,12 @@ window.TIDEWATER_ATLAS = [
       0.963,
       0.609
     ],
-    "mouthAngle": -8
+    "mouthAngle": -8,
+    "speed": {
+      "cruise": 0.48,
+      "burst": 10.2,
+      "basis": "巨骨舌鱼参考"
+    }
   },
   {
     "num": 35,
@@ -1432,7 +1602,12 @@ window.TIDEWATER_ATLAS = [
       0.933,
       0.604
     ],
-    "mouthAngle": 10
+    "mouthAngle": 10,
+    "speed": {
+      "cruise": 0.38,
+      "burst": 4.5,
+      "basis": "鲶科参考"
+    }
   },
   {
     "num": 36,
@@ -1473,6 +1648,11 @@ window.TIDEWATER_ATLAS = [
       0.84,
       0.6
     ],
-    "mouthAngle": 20
+    "mouthAngle": 20,
+    "speed": {
+      "cruise": 0.43,
+      "burst": 3.6,
+      "basis": "鲟科参考"
+    }
   }
 ];

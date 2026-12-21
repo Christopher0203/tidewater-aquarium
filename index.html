@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>潮汐水族箱 · 赛博图鉴篇 · TIDEWATER</title>
-  <meta name="description" content="一座可互动的山溪溪流缸，外加 36 种溪流生物的赛博图鉴：透明贴图、专属游姿与捕食动素。WebGL 摄影级景深、泛光与胶片调色。为 iPhone 横屏充电时刻设计。">
+  <title>潮汐水族箱 · 写实溪流篇 · TIDEWATER</title>
+  <meta name="description" content="一座可互动的写实山溪溪流缸：公开授权的溪流缸摄影背景、照片贴图鱼与 WebGL 光影；外加 36 种溪流生物的赛博图鉴。为 iPhone 横屏充电时刻设计。">
   <meta name="theme-color" content="#173c35">
-  <meta name="version" content="4.0.0">
+  <meta name="version" content="5.0.0">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="潮汐水族箱">
@@ -16,6 +16,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/background/stream-tank.jpg">
 </head>
 <body class="is-loading">
   <canvas id="tank" aria-label="可互动的山溪溪流缸"></canvas>
@@ -87,7 +88,7 @@
     <aside class="settings-panel" id="settingsPanel" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true" inert>
       <div class="settings-head">
         <div>
-          <p class="eyebrow">TIDEWATER · v4.0.0</p>
+          <p class="eyebrow">TIDEWATER · v5.0.0</p>
           <h2 id="settingsTitle">水族箱设置</h2>
         </div>
         <button class="close-btn" id="closeSettings" type="button" aria-label="关闭设置">
@@ -154,7 +155,7 @@
           </div>
         </div>
 
-        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 长按滑动引鱼跟随 · v4.0.0</p>
+        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 长按滑动引鱼跟随 · v5.0.0</p>
         <p class="settings-footnote">设置会保存在本机。添加到主屏幕后，可全屏、离线使用。</p>
       </div>
     </aside>
@@ -172,13 +173,16 @@
       <p class="curtain-kicker">TIDEWATER</p>
       <h1>潮汐水族箱</h1>
       <p class="curtain-tagline">山溪之间，让时间慢下来。</p>
-      <p class="curtain-version">v4.0.0 · 赛博图鉴篇</p>
+      <p class="curtain-version">v5.0.0 · 写实溪流篇</p>
+      <p class="curtain-credit">主缸背景：<a href="https://commons.wikimedia.org/wiki/File:2021_IAPLC_Time.jpg" target="_blank" rel="noopener">2021 IAPLC Time</a> · 조재선 · CC BY-SA 3.0（已裁切、调色）</p>
     </div>
   </div>
 
   <noscript><p style="position:fixed;inset:auto 20px 20px;color:#fff;z-index:99">请启用 JavaScript 来观看水族箱。</p></noscript>
 
   <script src="js/species.js" defer></script>
+  <script src="js/atlas-data.js" defer></script>
+  <script src="js/photo-fish.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/aquarium.js" defer></script>
   <script src="js/photo.js" defer></script>

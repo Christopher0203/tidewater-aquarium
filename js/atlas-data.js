@@ -33,7 +33,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.809375,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.894,
+      0.146
+    ],
+    "mouthAngle": 8
   },
   {
     "num": 2,
@@ -69,7 +74,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.809375,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.894,
+      0.167
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 3,
@@ -105,7 +115,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.8703125,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.924,
+      0.714
+    ],
+    "mouthAngle": 4
   },
   {
     "num": 4,
@@ -141,7 +156,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.740625,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.86,
+      0.716
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 5,
@@ -177,7 +197,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.8671875,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.921,
+      0.418
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 6,
@@ -213,7 +238,12 @@ window.TIDEWATER_ATLAS = [
       0.2125,
       0.946875,
       0.5875
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.556
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 7,
@@ -249,7 +279,12 @@ window.TIDEWATER_ATLAS = [
       0.140625,
       0.946875,
       0.728125
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.646
+    ],
+    "mouthAngle": 8
   },
   {
     "num": 8,
@@ -285,7 +320,12 @@ window.TIDEWATER_ATLAS = [
       0.228125,
       0.946875,
       0.55625
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.452
+    ],
+    "mouthAngle": 8
   },
   {
     "num": 9,
@@ -321,7 +361,12 @@ window.TIDEWATER_ATLAS = [
       0.259375,
       0.946875,
       0.49375
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.46
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 10,
@@ -357,7 +402,12 @@ window.TIDEWATER_ATLAS = [
       0.203125,
       0.946875,
       0.603125
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.557
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 11,
@@ -393,7 +443,12 @@ window.TIDEWATER_ATLAS = [
       0.15,
       0.946875,
       0.7125
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.258
+    ],
+    "mouthAngle": 16
   },
   {
     "num": 12,
@@ -429,7 +484,12 @@ window.TIDEWATER_ATLAS = [
       0.228125,
       0.946875,
       0.55625
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.687
+    ],
+    "mouthAngle": 16
   },
   {
     "num": 13,
@@ -465,7 +525,12 @@ window.TIDEWATER_ATLAS = [
       0.234375,
       0.946875,
       0.540625
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.617
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 14,
@@ -501,7 +566,12 @@ window.TIDEWATER_ATLAS = [
       0.353125,
       0.946875,
       0.303125
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.467
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 15,
@@ -537,7 +607,12 @@ window.TIDEWATER_ATLAS = [
       0.1625,
       0.946875,
       0.684375
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.566
+    ],
+    "mouthAngle": 12
   },
   {
     "num": 16,
@@ -573,7 +648,12 @@ window.TIDEWATER_ATLAS = [
       0.24375,
       0.946875,
       0.521875
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.58
+    ],
+    "mouthAngle": 12
   },
   {
     "num": 17,
@@ -609,7 +689,12 @@ window.TIDEWATER_ATLAS = [
       0.271875,
       0.946875,
       0.46875
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.653
+    ],
+    "mouthAngle": 10
   },
   {
     "num": 18,
@@ -645,7 +730,12 @@ window.TIDEWATER_ATLAS = [
       0.321875,
       0.946875,
       0.36875
-    ]
+    ],
+    "mouth": [
+      0.89,
+      0.62
+    ],
+    "mouthAngle": 22
   },
   {
     "num": 19,
@@ -681,7 +771,12 @@ window.TIDEWATER_ATLAS = [
       0.328125,
       0.946875,
       0.353125
-    ]
+    ],
+    "mouth": [
+      0.87,
+      0.62
+    ],
+    "mouthAngle": 22
   },
   {
     "num": 20,
@@ -717,7 +812,12 @@ window.TIDEWATER_ATLAS = [
       0.184375,
       0.946875,
       0.640625
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.547
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 21,
@@ -753,7 +853,12 @@ window.TIDEWATER_ATLAS = [
       0.14375,
       0.946875,
       0.721875
-    ]
+    ],
+    "mouth": [
+      0.95,
+      0.47
+    ],
+    "mouthAngle": 6
   },
   {
     "num": 22,
@@ -789,7 +894,12 @@ window.TIDEWATER_ATLAS = [
       0.346875,
       0.946875,
       0.315625
-    ]
+    ],
+    "mouth": [
+      0.66,
+      0.59
+    ],
+    "mouthAngle": 8
   },
   {
     "num": 23,
@@ -825,7 +935,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.56875,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.772,
+      0.683
+    ],
+    "mouthAngle": 28
   },
   {
     "num": 24,
@@ -861,7 +976,12 @@ window.TIDEWATER_ATLAS = [
       0.25625,
       0.946875,
       0.496875
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.469
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 25,
@@ -897,7 +1017,12 @@ window.TIDEWATER_ATLAS = [
       0.303125,
       0.946875,
       0.40625
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.407
+    ],
+    "mouthAngle": 8
   },
   {
     "num": 26,
@@ -933,7 +1058,12 @@ window.TIDEWATER_ATLAS = [
       0.25625,
       0.946875,
       0.496875
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.571
+    ],
+    "mouthAngle": 14
   },
   {
     "num": 27,
@@ -969,7 +1099,12 @@ window.TIDEWATER_ATLAS = [
       0.128125,
       0.946875,
       0.75625
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.495
+    ],
+    "mouthAngle": 16
   },
   {
     "num": 28,
@@ -1005,7 +1140,12 @@ window.TIDEWATER_ATLAS = [
       0.175,
       0.946875,
       0.659375
-    ]
+    ],
+    "mouth": [
+      0.947,
+      0.441
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 29,
@@ -1041,7 +1181,12 @@ window.TIDEWATER_ATLAS = [
       0.303125,
       0.946875,
       0.403125
-    ]
+    ],
+    "mouth": [
+      0.957,
+      0.451
+    ],
+    "mouthAngle": 16
   },
   {
     "num": 30,
@@ -1077,7 +1222,12 @@ window.TIDEWATER_ATLAS = [
       0.196875,
       0.946875,
       0.61875
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.717
+    ],
+    "mouthAngle": 22
   },
   {
     "num": 31,
@@ -1113,7 +1263,12 @@ window.TIDEWATER_ATLAS = [
       0.190625,
       0.946875,
       0.628125
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.371
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 32,
@@ -1149,7 +1304,12 @@ window.TIDEWATER_ATLAS = [
       0.2875,
       0.946875,
       0.4375
-    ]
+    ],
+    "mouth": [
+      0.96,
+      0.559
+    ],
+    "mouthAngle": 0
   },
   {
     "num": 33,
@@ -1185,7 +1345,12 @@ window.TIDEWATER_ATLAS = [
       0.15625,
       0.946875,
       0.696875
-    ]
+    ],
+    "mouth": [
+      0.962,
+      0.564
+    ],
+    "mouthAngle": -12
   },
   {
     "num": 34,
@@ -1221,7 +1386,12 @@ window.TIDEWATER_ATLAS = [
       0.215625,
       0.946875,
       0.578125
-    ]
+    ],
+    "mouth": [
+      0.963,
+      0.609
+    ],
+    "mouthAngle": -8
   },
   {
     "num": 35,
@@ -1257,7 +1427,12 @@ window.TIDEWATER_ATLAS = [
       0.078125,
       0.89375,
       0.85625
-    ]
+    ],
+    "mouth": [
+      0.933,
+      0.604
+    ],
+    "mouthAngle": 10
   },
   {
     "num": 36,
@@ -1293,6 +1468,11 @@ window.TIDEWATER_ATLAS = [
       0.321875,
       0.946875,
       0.365625
-    ]
+    ],
+    "mouth": [
+      0.84,
+      0.6
+    ],
+    "mouthAngle": 20
   }
 ];

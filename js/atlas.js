@@ -286,9 +286,9 @@
   /* ---------- Drawing ---------- */
 
   function restMouth(actor) {
-    const e = actor.entry, b = e.box, p = SWIM[e.swim];
-    const mx = (b[0] + b[2] * 0.965) * W;
-    const my = (b[1] + b[3] * e.mouthY) * H;
+    const e = actor.entry, p = SWIM[e.swim];
+    const mx = e.mouth[0] * W;
+    const my = e.mouth[1] * H;
     return {
       x: W / 2 + (mx - W / 2) * SCALE,
       y: H / 2 + (my - H / 2) * SCALE + (p.lane || 0)
@@ -367,29 +367,81 @@
   }
 
   function drawMouth(c, actor, feed, open) {
-    const e = actor.entry, b = e.box;
-    const mx = (b[0] + b[2] * 0.965) * W;
-    const my = (b[1] + b[3] * e.mouthY) * H;
-    const base = Math.min(W * b[2] * 0.04, 28);
-    let rx = base * 0.68 * (0.35 + open * feed.gape * 1.25);
-    let ry = Math.min(H * b[3] * 0.07, 20) * (0.35 + open * feed.gape * 1.45);
-    if (feed.gape >= 0.9) { rx *= 1.45; ry *= 1.2; }
-    if (feed.mouth === "suck") { ry = rx * 0.92; rx *= 0.92; }
-    if (feed.mouth === "graze") { rx *= 0.72; ry *= 0.55; }
-    rx = Math.max(4.5, Math.min(44, rx));
-    ry = Math.max(3.4, Math.min(27, ry));
+    const e = actor.entry;
+    const mx = e.mouth[0] * W;
+    const my = e.mouth[1] * H;
+    const a = Math.min(1, open * 2);
+    const ang = (e.mouthAngle || 0) * Math.PI / 180;
+    const gape = feed.gape;
+
+    // Sizes are deliberately modest and anchored to the photographed lip.
+    // They are lens-shaped in deep lip red rather than black circles so the
+    // opening reads as a jaw, not a hole floating over the photo.
+    const hw = (feed.mouth === "graze" ? 9 : feed.mouth === "suck" ? 11 : gape > 0.75 ? 22 : 14)
+      * (0.58 + 0.62 * a * Math.max(0.45, gape));
+    const hh = (feed.mouth === "graze" ? 3.2 : feed.mouth === "suck" ? 7.5 : gape > 0.75 ? 11 : 5.2)
+      * (0.45 + 0.85 * a * Math.max(0.45, gape));
 
     c.save();
-    c.fillStyle = "rgba(8, 5, 4, " + (0.84 * Math.min(1, open * 2)) + ")";
-    c.beginPath(); c.ellipse(mx, my, rx, ry, 0.02, 0, TAU); c.fill();
-    c.lineWidth = 1.5;
-    c.strokeStyle = "rgba(248, 227, 185, " + (0.44 * Math.min(1, open * 2)) + ")";
-    c.stroke();
-    if (feed.gape >= 0.55) {
-      c.strokeStyle = "rgba(255, 243, 214, " + (0.25 * open) + ")";
-      c.lineWidth = 1;
-      c.beginPath(); c.ellipse(mx - rx * 0.12, my - ry * 0.18, rx * 0.52, ry * 0.38, 0.02, Math.PI, TAU); c.stroke();
+    c.translate(mx, my);
+    c.rotate(ang);
+
+    // A soft crease at the jaw hinge, behind the lips.
+    if (gape > 0.6) {
+      c.strokeStyle = "rgba(31, 20, 15, " + (0.24 * a) + ")";
+      c.lineWidth = 1.7;
+      c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(-hw * 2.0, -hh * 0.2);
+      c.quadraticCurveTo(-hw * 1.0, -hh * 0.9, -hw * 0.2, -hh * 0.55);
+      c.stroke();
     }
+
+    const grad = c.createLinearGradient(0, -hh, 0, hh);
+    grad.addColorStop(0, "rgba(45, 14, 12, " + (0.89 * a) + ")");
+    grad.addColorStop(0.5, "rgba(92, 34, 26, " + (0.94 * a) + ")");
+    grad.addColorStop(1, "rgba(142, 63, 46, " + (0.78 * a) + ")");
+    c.fillStyle = grad;
+
+    if (feed.mouth === "suck") {
+      // A fleshy puckered ring instead of a flat dot.
+      c.beginPath(); c.ellipse(hw * 0.05, 0, hw * 0.83, hh, 0, 0, TAU); c.fill();
+      c.lineWidth = 2.2 * a + 0.4;
+      c.strokeStyle = "rgba(238, 194, 151, " + (0.52 * a) + ")";
+      c.stroke();
+      c.beginPath(); c.ellipse(-hw * 0.05, hh * 0.08, hw * 0.5, hh * 0.52, 0, 0, TAU);
+      c.fillStyle = "rgba(170, 83, 60, " + (0.62 * a) + ")";
+      c.fill();
+    } else {
+      // Upper and lower lips meet at the photographed mouth corner.
+      c.beginPath();
+      c.moveTo(-hw, -hh * 0.22);
+      c.quadraticCurveTo(-hw * 0.48, -hh * 0.96, hw * 0.34, -hh * 0.08);
+      c.quadraticCurveTo(hw * 0.1, hh * 0.84, -hw, hh * 0.2);
+      c.quadraticCurveTo(-hw * 0.5, -hh * 0.02, -hw, -hh * 0.22);
+      c.closePath();
+      c.fill();
+      c.lineWidth = 1.15;
+      c.strokeStyle = "rgba(250, 222, 178, " + (0.5 * a) + ")";
+      c.beginPath();
+      c.moveTo(-hw, -hh * 0.22);
+      c.quadraticCurveTo(-hw * 0.48, -hh * 0.96, hw * 0.34, -hh * 0.08);
+      c.stroke();
+      c.lineWidth = 1;
+      c.strokeStyle = "rgba(252, 224, 184, " + (0.24 * a) + ")";
+      c.beginPath();
+      c.moveTo(hw * 0.28, -hh * 0.04);
+      c.quadraticCurveTo(hw * 0.1, hh * 0.8, -hw * 0.9, hh * 0.18);
+      c.stroke();
+    }
+
+    // A wet glint on the upper lip — the thing a black hole never had.
+    c.strokeStyle = "rgba(255, 246, 224, " + (0.55 * a) + ")";
+    c.lineWidth = 1.05;
+    c.beginPath();
+    c.moveTo(-hw * 0.58, -hh * 0.55);
+    c.quadraticCurveTo(-hw * 0.3, -hh * 0.79, -hw * 0.02, -hh * 0.48);
+    c.stroke();
     c.restore();
   }
 

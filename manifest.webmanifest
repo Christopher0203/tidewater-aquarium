@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "潮汐水族箱 · 赛博图鉴篇 · TIDEWATER",
+  "name": "潮汐水族箱 · 写实溪流篇 · TIDEWATER",
   "short_name": "潮汐水族箱",
-  "description": "一座可互动的山溪溪流缸，外加 36 种溪流生物的赛博图鉴：透明贴图、专属游姿与捕食动素。WebGL 摄影级景深、泛光与胶片调色。",
-  "version": "4.0.0",
+  "description": "一座可互动的写实山溪溪流缸：公开授权的溪流缸摄影背景、照片贴图鱼与 WebGL 光影；外加 36 种溪流生物的赛博图鉴。",
+  "version": "5.0.0",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",

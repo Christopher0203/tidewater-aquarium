@@ -1,4 +1,4 @@
-/* TIDEWATER v4.0.0 — 赛博图鉴篇
+/* TIDEWATER v5.0.0 — 写实溪流篇
    Stream-tank fish species and original high-resolution procedural artwork.
 
    Each fish is painted once into a 1024×512 offscreen sprite. At runtime the sprite is

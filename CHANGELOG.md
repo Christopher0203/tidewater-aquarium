@@ -2,6 +2,23 @@
 
 本项目采用语义化版本 `MAJOR.MINOR.PATCH`。每次发布都会同步更新应用内版本号、`VERSION`、`manifest.webmanifest`、Service Worker 缓存名、本文件，以及 GitHub 的 `vX.Y.Z` 标签和 Release。
 
+## [5.0.0] — 2026-12-21 · 写实溪流篇
+
+### 主缸写实化
+- 主缸背景换成 [2021 IAPLC Time.jpg](https://commons.wikimedia.org/wiki/File:2021_IAPLC_Time.jpg)（Wikimedia Commons，作者 조재선 / Cho Jaesun，CC BY-SA 3.0）；裁切/缩放为 2560×1183 后存入 `assets/background/stream-tank.jpg`。
+- 背景就绪时，旧的程序化硬景、水草、光柱、焦散与远景鱼不再绘制；仅保留主缸鱼、鱼食、水纹、气泡、闪光、环境音、时钟与交互。背景加载失败时自动回退到 v4 的完整手绘溪流场景。
+- 主缸 5 种 16 条鱼（白云金丝、高体鳑鲏、宽鳍鱲、溪吻虾虎、马口鱼）改用 v4 图鉴的照片贴图（01 / 03 / 06 / 08 / 14）；新增 `js/photo-fish.js`，保留原 AI 与触摸状态机。
+- 启动画面底部新增背景作者与许可署名；`CREDITS.md` 新增「主缸背景」章节。
+
+### 捕食动作重做
+- 逐条重新定位 36 个物种的真实嘴点：从贴图前缘自动计算，并对长吻/下位口物种（中华鲟、长江鲟、白鲟、欧洲鳇、扁吻鱼等）手工校正；数据改为 `mouth: [x, y]` 与 `mouthAngle`。
+- 移除原来的黑色椭圆。新的口部是唇形张合：深红色口腔渐变、上下唇线、湿光高光、下颌褶线；体积更小，位置跟随真实嘴点。
+- 食物现在出现在真实嘴点前方；主缸中使用同一套嘴点与照片贴图。
+
+### 版本与缓存
+- `VERSION`、`manifest.webmanifest.version`、图鉴页/启动页版本号升级为 `5.0.0`；Service Worker 缓存名改为 `tidewater-v5.0.0`，并缓存主缸背景与 `photo-fish.js`。
+- 主缸背景作者与许可见 `CREDITS.md`；旧 v4 图鉴功能保持。
+
 ## [4.0.0] — 2026-12-21 · 赛博图鉴篇
 
 ### 赛博图鉴

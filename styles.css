@@ -1054,3 +1054,17 @@ body:not(.is-loading) .curtain {
     animation: none;
   }
 }
+
+.curtain-credit {
+  margin: 9px 0 0;
+  color: rgba(231, 247, 239, 0.4);
+  font-size: clamp(8px, 2vmin, 10px);
+  line-height: 1.5;
+  letter-spacing: 0.035em;
+}
+
+.curtain-credit a {
+  color: rgba(236, 211, 162, 0.62);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

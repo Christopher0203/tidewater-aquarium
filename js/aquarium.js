@@ -1,4 +1,4 @@
-/* TIDEWATER v4.0.0 — 赛博图鉴篇
+/* TIDEWATER v5.0.0 — 写实溪流篇
    A stream-tank biotope: rounded river stones, leaf litter, driftwood, Vallisneria,
    Cryptocoryne and Anubias. Fish bend and undulate, hover upstream, dart for food,
    and follow a finger-held lure. All scene art is painted procedurally with Canvas 2D. */
@@ -540,10 +540,61 @@
       this._causticTick = -1;
       this._causticCanvas = null;
       this._causticCtx = null;
+      this.photoBackdrop = null;
+      this.photoBackdropReady = false;
+      this._photoBackdropPending = false;
+      this.photoPerchSpecs = [
+        [0.185, 0.79, 0.03],
+        [0.405, 0.815, -0.04],
+        [0.63, 0.815, 0.025],
+        [0.855, 0.785, -0.025]
+      ];
       this._frame = this._frame.bind(this);
 
+      this._loadPhotoBackdrop();
       this.resize(true);
       this.start();
+    }
+
+    _loadPhotoBackdrop() {
+      if (this._photoBackdropPending || this.photoBackdropReady) return;
+      this._photoBackdropPending = true;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        this.photoBackdrop = img;
+        this.photoBackdropReady = true;
+        this._photoBackdropPending = false;
+        this._installPhotoPerches(true);
+      };
+      img.onerror = () => { this._photoBackdropPending = false; };
+      img.src = "assets/background/stream-tank.jpg";
+    }
+
+    _installPhotoPerches(reposition) {
+      this.perches = this.photoPerchSpecs.map((p) => ({
+        x: p[0] * this.W,
+        y: p[1] * this.H,
+        angle: p[2]
+      }));
+      if (!reposition) return;
+      let gi = 0;
+      for (const f of this.fish) {
+        if (!f.benthic) continue;
+        const perch = this.perches[gi % this.perches.length];
+        gi++;
+        f.perch = perch;
+        f.hopTarget = null;
+        f.x = perch.x;
+        f.y = perch.y;
+        f.angle = perch.angle;
+        f.vx = 0;
+        f.vy = 0;
+        f.rest = 1.5 + Math.random() * 3.5;
+        f.strikeT = 0;
+      }
+      this.schoolCenter.tx = this.W * 0.64;
+      this.schoolCenter.ty = this.H * 0.35;
     }
 
     /* ---------- layout & building ---------- */
@@ -564,6 +615,7 @@
       this.cancelInteraction();
       this._computeLayout();
       this._buildEnvironment();
+      if (this.photoBackdropReady) this._installPhotoPerches(false);
       if (initial || !this.fish.length) this._createFish();
       else this._rescaleFish(oldW, oldH);
       this._updateCausticCanvas(0, true);
@@ -1910,6 +1962,22 @@
       c.globalAlpha = 1;
       c.clearRect(0, 0, W, H);
 
+      if (this.photoBackdropReady) {
+        this._drawPhotoBackdrop(c);
+        this._drawMotes(c, t);
+        this._drawFishShadows(c);
+        this._drawFish(c, t);
+        this._drawPellets(c);
+        this._drawRipples(c);
+        this._drawBubbles(c);
+        this._drawSparkles(c);
+        this._drawMood(c);
+        this._drawGlass(c, t);
+        this._drawInteraction(c, t);
+        if (this.postProcessor) this.postProcessor.render(t, this.canvas, this.night);
+        return;
+      }
+
       if (this.staticLayer) c.drawImage(this.staticLayer, 0, 0, W, H);
       this._updateCausticCanvas(t, false);
       this._drawRays(c, t);
@@ -1930,6 +1998,41 @@
       this._drawGlass(c, t);
       this._drawInteraction(c, t);
       if (this.postProcessor) this.postProcessor.render(t, this.canvas, this.night);
+    }
+
+    _drawPhotoBackdrop(c) {
+      const img = this.photoBackdrop;
+      if (!img) return;
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      if (!iw || !ih) return;
+      const ratio = this.W / this.H;
+      const ir = iw / ih;
+      let sx = 0, sy = 0, sw = iw, sh = ih;
+      if (ir > ratio) {
+        sw = ih * ratio;
+        sx = (iw - sw) * 0.5;
+      } else {
+        sh = iw / ratio;
+        sy = (ih - sh) * 0.5;
+      }
+      c.drawImage(img, sx, sy, sw, sh, 0, 0, this.W, this.H);
+      // Grade it into the TIDEWATER palette: keeps the photographed detail but
+      // takes the hottest greens down so the UI and the photo fish stay readable.
+      c.save();
+      let g = c.createLinearGradient(0, 0, this.W, this.H);
+      g.addColorStop(0, "rgba(2, 19, 19, 0.30)");
+      g.addColorStop(0.4, "rgba(2, 19, 19, 0.07)");
+      g.addColorStop(0.72, "rgba(2, 16, 18, 0.09)");
+      g.addColorStop(1, "rgba(2, 16, 18, 0.24)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, this.W, this.H);
+      g = c.createLinearGradient(0, 0, 0, this.H);
+      g.addColorStop(0, "rgba(224, 241, 214, 0.055)");
+      g.addColorStop(0.32, "rgba(0, 0, 0, 0)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, this.W, this.H);
+      c.restore();
     }
 
     _drawRays(c, t) {
@@ -2147,7 +2250,8 @@
         c.arc(-0.04, 0, 0.84, 0, TAU);
         c.fill();
         c.restore();
-        window.Tidewater.FishArt.draw(c, f, t);
+        const usedPhoto = window.Tidewater.PhotoFish && window.Tidewater.PhotoFish.draw(c, f, t);
+        if (!usedPhoto) window.Tidewater.FishArt.draw(c, f, t);
       }
     }
 

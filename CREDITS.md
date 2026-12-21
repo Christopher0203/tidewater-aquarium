@@ -1,11 +1,23 @@
-# 素材来源与授权 · v4.0.0 赛博图鉴
+# 素材来源与授权 · v5.0.0 写实溪流篇
 
-潮汐水族箱 v4.0.0「赛博图鉴篇」的 36 张鱼/虾贴图，来自 Wikimedia Commons 与 iNaturalist 的公开授权照片，或公有领域/CC0 图像、科学插画与博物馆标本。
+潮汐水族箱 v5.0.0「写实溪流篇」的 36 张鱼/虾贴图与主缸背景，来自 Wikimedia Commons 与 iNaturalist 的公开授权照片，或公有领域/CC0 图像、科学插画与博物馆标本。
 
 每张图都经过**去背、朝向校正、镜像、裁切、缩放**（衍生作品），用于图鉴贴图与 Canvas 2D 动素。CC BY-NC / CC BY-NC-SA 图片在本非商业项目中按相同限制使用；如作商业用途需另行取得原作者许可。
 
 
 **许可链接：** [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/) · [KOGL Type 1](https://www.kogl.or.kr/info/licenseTypeEn.do)
+
+
+## 主缸背景
+
+- **文件**：[2021 IAPLC Time.jpg](https://commons.wikimedia.org/wiki/File:2021_IAPLC_Time.jpg) — Wikimedia Commons
+- **作者**：조재선（Cho Jaesun） · 2021 IAPLC 参赛作品
+- **授权**：[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- **处理**：裁切为 2560×1183（16:9 附近）、缩放并轻微调色；主缸运行时再叠加暗角与 WebGL 摄影光影。衍生背景按 CC BY-SA 3.0 相同许可使用。
+- **说明**：这是真实的水草造景缸摄影，不是生成图；主缸里的鱼已经换成照片贴图，背景与贴图的一致性由网页的调色、暗角和景深处理衔接。
+
+**主缸的 5 种鱼的贴图：** 白云金丝（01）、高体鳑鲏（03）、宽鳍鱲（06）、溪吻虾虎（08）、马口鱼（14）；其图源与许可见下方对应条目。
+
 
 ## 36 张贴图
 

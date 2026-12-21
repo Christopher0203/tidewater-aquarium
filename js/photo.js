@@ -1,4 +1,4 @@
-/* TIDEWATER v3.0.0 — 光影篇
+/* TIDEWATER v4.0.0 — 赛博图鉴篇
    WebGL2 photographic pipeline.
 
    The Canvas 2D scene is uploaded once per frame as a texture into a full-screen

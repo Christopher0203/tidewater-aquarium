@@ -276,6 +276,10 @@ body.use-gpu #tank-gpu {
   border-color: rgba(238, 252, 247, 0.3);
 }
 
+.atlas-btn {
+  text-decoration: none;
+}
+
 .glass-btn:active {
   transform: scale(0.95);
 }
@@ -978,11 +982,13 @@ body:not(.is-loading) .curtain {
 }
 
 @media (max-height: 330px), (max-width: 350px) {
-  .feed-btn span {
+  .feed-btn span,
+  .atlas-btn span {
     display: none;
   }
 
-  .feed-btn {
+  .feed-btn,
+  .atlas-btn {
     width: clamp(38px, 9.4vmin, 44px);
     padding: 0;
   }
@@ -1000,6 +1006,17 @@ body:not(.is-loading) .curtain {
 
   .top-actions {
     right: calc(env(safe-area-inset-right) + 14px);
+  }
+
+  .feed-btn span,
+  .atlas-btn span {
+    display: none;
+  }
+
+  .feed-btn,
+  .atlas-btn {
+    width: clamp(38px, 9.4vmin, 44px);
+    padding: 0;
   }
 
   .fish-tag-note {

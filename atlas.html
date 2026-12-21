@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>赛博图鉴 · 潮汐水族箱 TIDEWATER</title>
+  <meta name="description" content="潮汐水族箱 v4.0.0 赛博图鉴：36 种溪流生物的透明贴图、专属游姿与捕食动素。">
+  <meta name="theme-color" content="#09292d">
+  <meta name="version" content="4.0.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="潮汐水族箱">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="atlas.css">
+  <!--SW-->
+</head>
+<body>
+  <a class="skip-link" href="#atlasGrid">跳到图鉴</a>
+
+  <div class="atlas-shell">
+    <header class="atlas-header">
+      <div class="header-topline">
+        <a class="back-link" href="index.html" aria-label="返回潮汐水族箱主鱼缸">← 回到鱼缸</a>
+        <p class="atlas-issue">TIDEWATER · FIELD ATLAS · VOL. 04 · v4.0.0</p>
+      </div>
+      <h1>赛博图鉴<small>三十六种溪流生物 · 每一个都有自己的动素</small></h1>
+      <p class="atlas-lede">从一张张 CC 授权参考照片，去背、镜像、校正，再裁成透明贴图；每条鱼各自拥有独立的摆尾频率、波幅、口型、突进方式与食物类型。「游姿」看它怎么在水中停留，「捕食」看它怎么冲向食物。</p>
+      <ul class="atlas-stats" aria-label="图鉴统计">
+        <li><strong>36</strong>个条目</li>
+        <li><strong>36</strong>张透明贴图</li>
+        <li><strong>36</strong>套游姿</li>
+        <li><strong>36</strong>套捕食动素</li>
+      </ul>
+    </header>
+
+    <main id="atlasMain">
+      <div class="atlas-toolbar">
+        <div class="atlas-tabs" id="atlasTabs" role="group" aria-label="按图鉴分组筛选"></div>
+        <div class="atlas-tools">
+          <label class="atlas-search" for="atlasSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.7" cy="10.7" r="6.2"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="atlasSearch" type="search" autocomplete="off" spellcheck="false" placeholder="搜索鱼名、学名、动作…">
+          </label>
+          <button class="auto-btn" id="autoBtn" type="button" aria-pressed="false" title="让可见的鱼轮流做一次捕食动作"><span class="auto-dot" aria-hidden="true"></span>自动演示</button>
+        </div>
+      </div>
+
+      <div class="atlas-status-line">
+        <p id="atlasStatus" role="status" aria-live="polite">正在加载 36 张贴图…</p>
+        <p>国家二级含唐鱼 · 保护级别只作图鉴徽章 · 视频参考见页尾</p>
+      </div>
+
+      <section class="atlas-grid" id="atlasGrid" aria-label="赛博图鉴卡片"></section>
+
+      <section class="atlas-about" id="about">
+        <h2>这些动素是怎么来的</h2>
+        <p>每张图先由参考照片去除背景、镜像朝右并裁成 640×320 的透明贴图；照片里的鱼鳍、鳍条、斑纹与颜色都是真实个体的颜色。少数缺少开放照片的条目（例如细鳞裂腹鱼）采用了同属近似种参考，卡片上会注明「同属参考」。</p>
+        <p>动作不是一套模板：<code>swim</code> 决定摆尾频率、波幅、波长与身体重心；<code>feed</code> 决定口型、张口幅度、突进距离、倾斜角度和食物类型。例如虾虎会贴地弹跳、用吸口叼走小虾，哲罗鲑会伏击后整身射出，鳑鲏则轻抿水底的藻屑。</p>
+        <p>这是「赛博养鱼」的演员表：保护等级只作徽章，不作为准入条件；白鲟是已宣布灭绝的赛博彩蛋。「赛博」不等于照片级 3D，贴图来自真实照片，动素由 Canvas 2D 切片波与逐鱼参数合成。</p>
+
+        <details class="atlas-credits" id="atlasCredits">
+          <summary>素材来源与授权 · 36 张图 + 动作参考视频</summary>
+          <div class="credits-body">
+            <p>下列作者保留各照片的权利。贴图均为对原照片的裁剪、去背、镜像、旋转与缩放（衍生作品）；CC BY-NC 素材在本非商业项目中按相同限制使用。点击标题可打开原始文件或观察记录。</p>
+            <ol class="credit-list" id="creditList"></ol>
+            <h3>视频参考</h3>
+            <p>以下 Wikimedia Commons 视频用于核对摆尾节奏与捕食方式，不作为贴图来源。</p>
+            <ul class="video-list">
+              <li><a href="https://commons.wikimedia.org/wiki/File:White_Cloud_Mountain_minnow_and_Japanese_rice_fish.webm">White Cloud Mountain minnow and Japanese rice fish</a> <small>· CC BY-SA 4.0 · The Nature Box · 白云金丝群游参考</small></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Male_White_Cloud_Mountain_minnows_sparring.webm">Male White Cloud Mountain minnows sparring</a> <small>· CC BY 2.0 · 白云金丝雄鱼打斗参考</small></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Blue_and_yellow_cherry_shrimp.webm">Blue and yellow cherry shrimp</a> <small>· CC BY 4.0 · The Nature Box · 黑壳虾步足/弹尾参考</small></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Asian-arowana-uenozoo-dec24-2014.ogv">Asian arowana · Ueno Zoo</a> <small>· CC BY-SA 3.0 · Nesnad · 龙鱼慢摆与游姿参考</small></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Arapaima_gigas_2014_11_08.ogv">Arapaima gigas</a> <small>· CC BY 4.0 · 巨骨舌鱼游姿参考</small></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Beluga_sturgeon_in_aquarium.webm">Beluga sturgeon in aquarium</a> <small>· CC BY-SA 3.0 · Earthwave Society · 欧洲鳇游姿参考</small></li>
+            </ul>
+            <p style="margin-top:14px">其余条目没有找到同时满足「物种对应 + 开放许可」的视频，以照片的鳍位/口部形态和同科近缘类群的动作规律设计，并在图鉴中标注各自的游姿与捕食动作。</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="atlas-footer">
+      <p>TIDEWATER · v4.0.0 · 赛博图鉴 · 36 种溪流生物</p>
+      <p><a href="index.html">← 回到山溪主缸</a> · <a href="README.md">README</a> · <a href="CHANGELOG.md">版本记录</a></p>
+    </footer>
+  </div>
+
+  <noscript><p style="max-width:720px;margin:24px auto;color:#e6c995">这个图鉴需要启用 JavaScript 才能播放游姿与捕食动素。</p></noscript>
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); }); }</script>
+  <script src="js/atlas-data.js"></script>
+  <script src="js/atlas.js"></script>
+</body>
+</html>

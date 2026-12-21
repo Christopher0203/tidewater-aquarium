@@ -2,6 +2,9 @@
 
 一块为 iPhone 横屏充电时刻设计的写实手绘风海水水族箱。它是可安装、可离线运行的 PWA；没有使用《Chillquarium》的名称、像素素材、美术或代码，场景与鱼全部由本项目从零绘制。
 
+**在线体验（GitHub Pages）：** <https://christopher0203.github.io/tidewater-aquarium/>  
+**GitHub 源码仓库：** <https://github.com/Christopher0203/tidewater-aquarium>
+
 ![潮汐水族箱 · 日间](screenshots/hero-day.png)
 
 ![潮汐水族箱 · 夜晚](screenshots/hero-night.png)
@@ -43,7 +46,7 @@ python3 -m http.server 8765
 
 ## 装到 iPhone，放在 MagSafe 充电支架上
 
-1. **把 `tidewater` 文件夹原样部署到任意 HTTPS 静态站点**（Cloudflare Pages、Vercel、GitHub Pages、Netlify 等均可；不需要构建步骤或服务器端代码）。
+1. **直接用 iPhone Safari 打开已部署地址**：<https://christopher0203.github.io/tidewater-aquarium/>。也可以把 `tidewater` 文件夹原样部署到你自己的任意 HTTPS 静态站点（Cloudflare Pages、Vercel、GitHub Pages、Netlify 等均可；不需要构建步骤或服务器端代码）。
 2. 用 iPhone 的 **Safari** 打开该地址。
 3. 点分享按钮 → **添加到主屏幕** → 添加。从桌面上新出现的「潮汐水族箱」图标启动。
 4. 关闭竖屏方向锁定（从右上角下滑打开控制中心确认），横放手机。`manifest.webmanifest` 已声明 `orientation: landscape`；主屏幕模式会尽量保持横屏，Safari 普通标签页则跟随系统方向锁定。

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>潮汐水族箱 · 山溪篇 · TIDEWATER</title>
-  <meta name="description" content="一座可互动的山溪溪流缸：宽鳍鱲、马口鱼、高体鳑鲏、白云金丝与溪吻虾虎。为 iPhone 横屏充电时刻设计。">
+  <title>潮汐水族箱 · 光影篇 · TIDEWATER</title>
+  <meta name="description" content="一座可互动的山溪溪流缸：WebGL 摄影级景深、泛光与胶片调色，配合宽鳍鱲、马口鱼、高体鳑鲏、白云金丝与溪吻虾虎。为 iPhone 横屏充电时刻设计。">
   <meta name="theme-color" content="#173c35">
-  <meta name="version" content="2.0.0">
+  <meta name="version" content="3.0.0">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="潮汐水族箱">
@@ -18,7 +18,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="is-loading">
-  <canvas id="tank" aria-label="可互动的写实海水水族箱"></canvas>
+  <canvas id="tank" aria-label="可互动的山溪溪流缸"></canvas>
+  <canvas id="tank-gpu" aria-hidden="true"></canvas>
   <p class="sr-only" id="tankDescription">一座有蓝倒吊、公子小丑、黄金吊、火焰仙、紫皇后和青魔鱼群的海水水族箱。轻触水面投喂鱼食，按住拖动可以掠起水流，轻触鱼会看到它的名字。</p>
 
   <div class="scrim" aria-hidden="true"></div>
@@ -79,7 +80,7 @@
     <aside class="settings-panel" id="settingsPanel" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true" inert>
       <div class="settings-head">
         <div>
-          <p class="eyebrow">TIDEWATER · v2.0.0</p>
+          <p class="eyebrow">TIDEWATER · v3.0.0</p>
           <h2 id="settingsTitle">水族箱设置</h2>
         </div>
         <button class="close-btn" id="closeSettings" type="button" aria-label="关闭设置">
@@ -126,6 +127,10 @@
 
             <section class="setting-group group-life" aria-label="互动设置">
               <p class="group-label">互动</p>
+              <label class="setting-row" title="WebGL2 景深、泛光、体积光与胶片调色；关闭后使用手绘渲染">
+                <span>WebGL 摄影</span>
+                <span class="switch"><input type="checkbox" data-pref="photoMode"><span class="track"></span></span>
+              </label>
               <label class="setting-row">
                 <span>环境音</span>
                 <span class="switch"><input type="checkbox" data-pref="sound"><span class="track"></span></span>
@@ -142,7 +147,7 @@
           </div>
         </div>
 
-        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 长按滑动引鱼跟随 · v2.0.0</p>
+        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 长按滑动引鱼跟随 · v3.0.0</p>
         <p class="settings-footnote">设置会保存在本机。添加到主屏幕后，可全屏、离线使用。</p>
       </div>
     </aside>
@@ -160,7 +165,7 @@
       <p class="curtain-kicker">TIDEWATER</p>
       <h1>潮汐水族箱</h1>
       <p class="curtain-tagline">山溪之间，让时间慢下来。</p>
-      <p class="curtain-version">v2.0.0 · 山溪溪流缸</p>
+      <p class="curtain-version">v3.0.0 · 光影篇</p>
     </div>
   </div>
 
@@ -169,6 +174,7 @@
   <script src="js/species.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/aquarium.js" defer></script>
+  <script src="js/photo.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

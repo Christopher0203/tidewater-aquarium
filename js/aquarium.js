@@ -1,4 +1,4 @@
-/* TIDEWATER v2.0.0 — 山溪篇
+/* TIDEWATER v3.0.0 — 光影篇
    A stream-tank biotope: rounded river stones, leaf litter, driftwood, Vallisneria,
    Cryptocoryne and Anubias. Fish bend and undulate, hover upstream, dart for food,
    and follow a finger-held lure. All scene art is painted procedurally with Canvas 2D. */
@@ -501,6 +501,7 @@
       this.ctx.imageSmoothingEnabled = true;
       this.ctx.imageSmoothingQuality = "high";
       this.options = options || {};
+      this.postProcessor = null;
       this.W = 1;
       this.H = 1;
       this.scale = 1;
@@ -566,6 +567,7 @@
       if (initial || !this.fish.length) this._createFish();
       else this._rescaleFish(oldW, oldH);
       this._updateCausticCanvas(0, true);
+      if (this.postProcessor) this.postProcessor.resize(W, H);
     }
 
     _computeLayout() {
@@ -1927,6 +1929,7 @@
       this._drawMood(c);
       this._drawGlass(c, t);
       this._drawInteraction(c, t);
+      if (this.postProcessor) this.postProcessor.render(t, this.canvas, this.night);
     }
 
     _drawRays(c, t) {

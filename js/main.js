@@ -16,7 +16,8 @@
     sound: false,
     keepAwake: true,
     showHints: true,
-    clockScale: 100
+    clockScale: 100,
+    photoMode: true
   };
   const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
   const SCRIPT_START = performance.now();
@@ -56,6 +57,7 @@
 
   const els = {
     canvas: $("tank"),
+    gpuCanvas: $("tank-gpu"),
     panel: $("settingsPanel"),
     settingsBtn: $("settingsBtn"),
     closeSettings: $("closeSettings"),
@@ -81,6 +83,7 @@
   };
 
   const audio = new T.AmbientAudio();
+  const photo = T.PhotoRenderer ? new T.PhotoRenderer(els.gpuCanvas) : null;
   let aq = null;
   let settingsOpen = false;
   let activePointer = null;
@@ -234,6 +237,20 @@
     tickClock(true);
     syncControls();
     savePrefs();
+  }
+
+  function applyRenderMode() {
+    const useGpu = !!(prefs.photoMode && photo && photo.available && aq);
+    if (useGpu) {
+      photo.resize(window.innerWidth || 844, window.innerHeight || 390);
+      photo.enabled = true;
+      aq.postProcessor = photo;
+      document.body.classList.add("use-gpu");
+    } else {
+      if (photo) photo.enabled = false;
+      if (aq) aq.postProcessor = null;
+      document.body.classList.remove("use-gpu");
+    }
   }
 
   /* ---------- Toast, hint and UI idle ---------- */
@@ -555,6 +572,15 @@
 
       if (key === "atmosphere") {
         aq.setAtmosphere(prefs.atmosphere, false);
+      } else if (key === "photoMode") {
+        if (prefs.photoMode && !(photo && photo.available)) {
+          prefs.photoMode = false;
+          showToast("当前设备不支持 WebGL2，继续使用手绘渲染", 2600);
+        } else {
+          applyRenderMode();
+          showToast(prefs.photoMode ? "WebGL 摄影渲染已开启 · 景深与胶片调色" : "已切回手绘渲染", 1900);
+          wakeUI();
+        }
       } else if (key === "sound") {
         handleSoundToggle();
       } else if (key === "keepAwake") {
@@ -678,6 +704,28 @@
 
   function boot() {
     aq = new T.Aquarium(els.canvas, { onFirstFrame: reveal });
+    if (photo) {
+      photo.onLost = function () {
+        prefs.photoMode = false;
+        applyRenderMode();
+        syncControls();
+        savePrefs();
+        showToast("WebGL 渲染意外中断，已切回手绘渲染", 2600);
+      };
+      photo.resize(window.innerWidth || 844, window.innerHeight || 390);
+    }
+    if (!(photo && photo.available)) {
+      prefs.photoMode = false;
+      const photoInput = els.panel.querySelector('[data-pref="photoMode"]');
+      if (photoInput) {
+        photoInput.disabled = true;
+        const photoRow = photoInput.closest(".setting-row");
+        if (photoRow) {
+          photoRow.classList.add("is-disabled");
+          photoRow.title = "当前浏览器或设备不支持 WebGL2";
+        }
+      }
+    }
     aq.onMood = function (target) {
       document.body.classList.toggle("is-night", target > 0.55);
     };
@@ -695,6 +743,7 @@
     };
     aq.setAtmosphere(prefs.atmosphere, true);
     aq.onFrame = updateFishTag;
+    applyRenderMode();
 
     bindUI();
     applyChromePrefs();
@@ -738,6 +787,7 @@
   window.TidewaterApp = {
     get aquarium() { return aq; },
     get audio() { return audio; },
+    get photoRenderer() { return photo; },
     get prefs() { return prefs; },
     feedBurst: triggerFeed,
     toggleSettings: toggleSettings

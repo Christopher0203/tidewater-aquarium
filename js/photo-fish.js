@@ -1,13 +1,13 @@
-/* TIDEWATER v6.0.0 — photo-textured fish for the main tank.
-   The five main-tank species now use the same photo-derived sprites as the
-   atlas. Their AI, feeding state machine and positions stay untouched; only
-   the renderer changes. If a texture is not ready, FishArt.draw is the fallback. */
+/* TIDEWATER v7.0.0 — photo-textured fish for the main tank.
+   All 36 atlas species can enter the tank through the economy. Sprites load on
+   demand (and can be warmed with ensureAll). AI and feeding stay in aquarium.js;
+   each fish brings its own growth value, which gently scales the photo sprite. */
 (function () {
   "use strict";
 
   const T = window.Tidewater = window.Tidewater || {};
   const DATA = window.TIDEWATER_ATLAS || [];
-  const MAP = { whitecloud: 1, bitterling: 3, zacco: 6, goby: 8, opsariichthys: 14 };
+  const BY_NUM = new Map(DATA.map(function (e) { return [e.num, e]; }));
   const FEED_STYLE = {
     "mid-snap": { gape: 0.62, mouth: "snap" },
     "surface-snap": { gape: 0.55, mouth: "snap" },
@@ -23,16 +23,21 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  Object.keys(MAP).forEach(function (key) {
-    const num = MAP[key];
-    const entry = DATA.find(function (e) { return e.num === num; });
-    if (!entry) return;
+  function ensure(num) {
+    if (banks[num]) return banks[num];
+    const entry = BY_NUM.get(num);
+    if (!entry) return null;
     const bank = { entry: entry, img: new Image(), ready: false };
     bank.img.decoding = "async";
     bank.img.onload = function () { bank.ready = true; loaded++; };
     bank.img.src = "assets/atlas/" + (num < 10 ? "0" + num : num) + ".png";
-    banks[key] = bank;
-  });
+    banks[num] = bank;
+    return bank;
+  }
+
+  function ensureAll() {
+    DATA.forEach(function (e) { ensure(e.num); });
+  }
 
   // Same lip language as the atlas: a small, lip-coloured opening anchored at
   // the species' photographed mouth point — never a black ellipse.
@@ -105,14 +110,15 @@
   }
 
   function draw(ctx, fish, time) {
-    const bank = banks[fish.species];
+    const bank = ensure(fish.num);
     if (!bank || !bank.ready) return false;
     const e = bank.entry;
     const b = e.box;
     const bx = b[0] * 640, by = b[1] * 320, bw = b[2] * 640, bh = b[3] * 320;
     const cx0 = bx + bw / 2;
     const cy0 = by + bh / 2;
-    const targetLen = fish.len * 1.06;
+    const growth = fish.growth == null ? 100 : clamp(fish.growth, 0, 100);
+    const targetLen = fish.len * 1.06 * (0.82 + 0.30 * growth / 100);
     const s = targetLen / bw;
     const lenUnits = fish.metrics && fish.metrics.lengthUnits ? fish.metrics.lengthUnits : 1;
 
@@ -155,7 +161,11 @@
 
   T.PhotoFish = {
     draw: draw,
-    ready: function () { return loaded === Object.keys(MAP).length; },
+    ensure: ensure,
+    ensureAll: ensureAll,
+    ready: function () { return loaded >= DATA.length; },
+    loaded: function () { return loaded; },
+    total: DATA.length,
     banks: banks
   };
 })();

@@ -1,5 +1,5 @@
 /* TIDEWATER — offline shell. Bump CACHE_VERSION whenever any asset changes. */
-const CACHE_VERSION = "tidewater-v6.0.0";
+const CACHE_VERSION = "tidewater-v7.0.0";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,8 +11,10 @@ const ASSETS = [
   "./CREDITS.md",
   "./README.md",
   "./SPEEDS.md",
+  "./ECONOMY.md",
   "./js/species.js",
   "./js/photo-fish.js",
+  "./js/economy.js",
   "./js/audio.js",
   "./js/aquarium.js",
   "./js/photo.js",

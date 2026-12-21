@@ -1,4 +1,4 @@
-/* TIDEWATER v6.0.0 — 清溪游速篇
+/* TIDEWATER v7.0.0 — 清溪鱼市
    WebGL2 photographic pipeline.
 
    The Canvas 2D scene is uploaded once per frame as a texture into a full-screen

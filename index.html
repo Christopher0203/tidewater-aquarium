@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>潮汐水族箱 · 清溪游速篇 · TIDEWATER</title>
-  <meta name="description" content="一座可互动的写实山溪溪流缸：Iwagumi 造景摄影背景、照片贴图鱼与 WebGL 光影；36 种溪流生物图鉴，按体长/秒标注巡游与捕食速度。为 iPhone 横屏充电时刻设计。">
+  <title>潮汐水族箱 · 清溪鱼市 · TIDEWATER</title>
+  <meta name="description" content="一座可以养鱼、买鱼、卖鱼的写实山溪溪流缸：Iwagumi 摄影背景、照片贴图鱼、36 种溪流生物图鉴，以及能投喂成长的清溪鱼市。为 iPhone 横屏充电时刻设计。">
   <meta name="theme-color" content="#173c35">
-  <meta name="version" content="6.0.0">
+  <meta name="version" content="7.0.0">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="潮汐水族箱">
@@ -21,7 +21,7 @@
 <body class="is-loading">
   <canvas id="tank" aria-label="可互动的山溪溪流缸"></canvas>
   <canvas id="tank-gpu" aria-hidden="true"></canvas>
-  <p class="sr-only" id="tankDescription">一座山溪溪流缸，有宽鳍鱲、马口鱼、高体鳑鲏、白云金丝与溪吻虾虎，共 5 种 16 条鱼。轻触投一粒鱼食，长按连续投喂，按住滑动引鱼跟随；顶部的图鉴按钮打开 36 种溪流生物图鉴。</p>
+  <p class="sr-only" id="tankDescription">一座会随着鱼市变化的山溪溪流缸。轻触投一粒鱼食，长按连续投喂，按住滑动引鱼跟随；顶栏的鱼市可以买鱼卖鱼、查看溪光和鱼缸容量，图鉴按钮打开 36 种溪流生物图鉴。</p>
 
   <div class="scrim" aria-hidden="true"></div>
 
@@ -38,6 +38,12 @@
         <span class="date-sep" id="dateSep" aria-hidden="true">·</span>
         <span id="lunarText">冬月十三</span>
       </div>
+      <button class="economy-bar" id="economyBar" type="button" aria-label="打开鱼市：溪光 1,200，鱼缸 16/20 尾" aria-controls="marketPanel" aria-expanded="false" aria-haspopup="dialog" title="打开清溪鱼市">
+        <span class="econ-coin" aria-hidden="true"></span>
+        <span>溪光 <b id="walletHud">1,200</b></span>
+        <span class="econ-dot" aria-hidden="true">·</span>
+        <span>鱼缸 <b id="capacityHud">16 / 20</b></span>
+      </button>
     </header>
 
     <nav class="top-actions" id="topActions" aria-label="水族箱操作">
@@ -48,6 +54,14 @@
         </svg>
         <span>图鉴</span>
       </a>
+      <button class="glass-btn market-btn" id="marketBtn" type="button" aria-label="打开清溪鱼市：买鱼和卖鱼" aria-controls="marketPanel" aria-expanded="false" aria-haspopup="dialog" title="鱼市 · 买鱼卖鱼">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.2 12c2.3-3.3 5.1-4.6 8-3.7 2.4.7 4 2.2 4.8 3.7-.8 1.5-2.4 3-4.8 3.7-2.9.9-5.7-.4-8-3.7z"/>
+          <path d="M16 12l4.8-3v6z"/>
+          <circle cx="7.9" cy="10.9" r=".7" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>鱼市</span>
+      </button>
       <button class="glass-btn feed-btn" id="feedBtn" type="button" aria-label="投下一粒鱼食" title="投喂（空格）">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
           <circle cx="8.3" cy="6.8" r="1.45"/>
@@ -85,10 +99,34 @@
       <span class="fish-tag-note" id="fishTagNote">轻轻摆尾，好像在回应你</span>
     </div>
 
+    <aside class="settings-panel market-panel" id="marketPanel" role="dialog" aria-modal="true" aria-labelledby="marketTitle" aria-hidden="true" inert>
+      <div class="settings-head">
+        <div>
+          <p class="eyebrow">TIDEWATER · 溪光交易所</p>
+          <h2 id="marketTitle">清溪鱼市</h2>
+        </div>
+        <button class="close-btn" id="closeMarket" type="button" aria-label="关闭鱼市">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="market-wallet" aria-live="polite">
+        <div><span>溪光</span><strong id="marketCoins">1,200</strong></div>
+        <div><span>鱼缸容量</span><strong id="marketCapacity">16 / 20</strong></div>
+        <div><span>每日补助</span><strong>+200</strong></div>
+      </div>
+      <p class="market-rule">每吃一口：成长 +4 · 溪光 +2 · 养大成鱼更值钱 · 每天首次来馆 +200</p>
+      <div class="market-tabs" role="tablist" aria-label="鱼市分类">
+        <button class="market-tab is-active" id="marketTabBuy" type="button" role="tab" aria-selected="true" data-market-tab="buy">选鱼入缸</button>
+        <button class="market-tab" id="marketTabSell" type="button" role="tab" aria-selected="false" data-market-tab="sell">卖鱼换溪光 <span id="marketOwnedCount">16</span></button>
+      </div>
+      <div class="market-body settings-scroll" id="marketBody" role="tabpanel"></div>
+      <p class="market-foot">鱼缸满 20 条时先卖一条。卖价 = 买价 55%（鱼苗）→ 120%（成鱼）。<a href="ECONOMY.md">完整规则与 36 种定价</a></p>
+    </aside>
+
     <aside class="settings-panel" id="settingsPanel" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true" inert>
       <div class="settings-head">
         <div>
-          <p class="eyebrow">TIDEWATER · v6.0.0</p>
+          <p class="eyebrow">TIDEWATER · v7.0.0</p>
           <h2 id="settingsTitle">水族箱设置</h2>
         </div>
         <button class="close-btn" id="closeSettings" type="button" aria-label="关闭设置">
@@ -155,7 +193,7 @@
           </div>
         </div>
 
-        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 长按滑动引鱼跟随 · v6.0.0</p>
+        <p class="settings-help">轻触投一粒食 · 长按连续投喂 · 顶部鱼市买鱼卖鱼 · v7.0.0</p>
         <p class="settings-footnote">设置会保存在本机。添加到主屏幕后，可全屏、离线使用。</p>
       </div>
     </aside>
@@ -173,7 +211,7 @@
       <p class="curtain-kicker">TIDEWATER</p>
       <h1>潮汐水族箱</h1>
       <p class="curtain-tagline">山溪之间，让时间慢下来。</p>
-      <p class="curtain-version">v6.0.0 · 清溪游速篇</p>
+      <p class="curtain-version">v7.0.0 · 清溪鱼市</p>
       <p class="curtain-credit">主缸背景：<a href="https://commons.wikimedia.org/wiki/File:Iwagumi_Scape.jpg" target="_blank" rel="noopener">Iwagumi Scape</a> · Moritz Holzinger · CC BY-SA 3.0（已裁切、调色）</p>
     </div>
   </div>
@@ -183,6 +221,7 @@
   <script src="js/species.js" defer></script>
   <script src="js/atlas-data.js" defer></script>
   <script src="js/photo-fish.js" defer></script>
+  <script src="js/economy.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/aquarium.js" defer></script>
   <script src="js/photo.js" defer></script>

@@ -43,6 +43,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 1.12,
       "burst": 12.0,
       "basis": "实测 Ucrit 10.5–13.9"
+    },
+    "economy": {
+      "buy": 60,
+      "sellMin": 33,
+      "sellMax": 72
     }
   },
   {
@@ -89,6 +94,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 1.48,
       "burst": 18.0,
       "basis": "实测 Ucrit 18.0"
+    },
+    "economy": {
+      "buy": 45,
+      "sellMin": 25,
+      "sellMax": 54
     }
   },
   {
@@ -135,6 +145,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.72,
       "burst": 8.0,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 90,
+      "sellMin": 50,
+      "sellMax": 108
     }
   },
   {
@@ -181,6 +196,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.64,
       "burst": 7.3,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 110,
+      "sellMin": 61,
+      "sellMax": 132
     }
   },
   {
@@ -227,6 +247,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.1,
       "burst": 4.0,
       "basis": "虾类尾扇弹逃参考"
+    },
+    "economy": {
+      "buy": 35,
+      "sellMin": 19,
+      "sellMax": 42
     }
   },
   {
@@ -273,6 +298,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 1.04,
       "burst": 27.0,
       "basis": "实测 burst 27"
+    },
+    "economy": {
+      "buy": 260,
+      "sellMin": 143,
+      "sellMax": 312
     }
   },
   {
@@ -319,6 +349,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.76,
       "burst": 8.7,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 300,
+      "sellMin": 165,
+      "sellMax": 360
     }
   },
   {
@@ -365,6 +400,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.34,
       "burst": 5.6,
       "basis": "虾虎科参考"
+    },
+    "economy": {
+      "buy": 380,
+      "sellMin": 209,
+      "sellMax": 456
     }
   },
   {
@@ -411,6 +451,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.86,
       "burst": 8.4,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 180,
+      "sellMin": 99,
+      "sellMax": 216
     }
   },
   {
@@ -457,6 +502,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.61,
       "burst": 6.6,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 210,
+      "sellMin": 116,
+      "sellMax": 252
     }
   },
   {
@@ -503,6 +553,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.24,
       "burst": 4.2,
       "basis": "甲鲶科参考"
+    },
+    "economy": {
+      "buy": 240,
+      "sellMin": 132,
+      "sellMax": 288
     }
   },
   {
@@ -549,6 +604,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.81,
       "burst": 7.8,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 320,
+      "sellMin": 176,
+      "sellMax": 384
     }
   },
   {
@@ -595,6 +655,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.08,
       "burst": 3.2,
       "basis": "虾类尾扇弹逃参考"
+    },
+    "economy": {
+      "buy": 150,
+      "sellMin": 83,
+      "sellMax": 180
     }
   },
   {
@@ -641,6 +706,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 1.18,
       "burst": 9.6,
       "basis": "实测 Ucrit 6.57–12.65"
+    },
+    "economy": {
+      "buy": 560,
+      "sellMin": 308,
+      "sellMax": 672
     }
   },
   {
@@ -687,6 +757,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.18,
       "burst": 3.8,
       "basis": "平鳍鳅参考"
+    },
+    "economy": {
+      "buy": 720,
+      "sellMin": 396,
+      "sellMax": 864
     }
   },
   {
@@ -733,6 +808,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.21,
       "burst": 3.5,
       "basis": "平鳍鳅参考"
+    },
+    "economy": {
+      "buy": 680,
+      "sellMin": 374,
+      "sellMax": 816
     }
   },
   {
@@ -779,6 +859,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.31,
       "burst": 5.0,
       "basis": "虾虎科参考"
+    },
+    "economy": {
+      "buy": 820,
+      "sellMin": 451,
+      "sellMax": 984
     }
   },
   {
@@ -825,6 +910,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.45,
       "burst": 4.32,
       "basis": "实测幼鲟 Ucrit 4.32"
+    },
+    "economy": {
+      "buy": 4800,
+      "sellMin": 2640,
+      "sellMax": 5760
     }
   },
   {
@@ -871,6 +961,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.39,
       "burst": 3.9,
       "basis": "鲟科参考"
+    },
+    "economy": {
+      "buy": 4200,
+      "sellMin": 2310,
+      "sellMax": 5040
     }
   },
   {
@@ -917,6 +1012,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.92,
       "burst": 15.0,
       "basis": "鲑科参考"
+    },
+    "economy": {
+      "buy": 3600,
+      "sellMin": 1980,
+      "sellMax": 4320
     }
   },
   {
@@ -963,6 +1063,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.56,
       "burst": 6.5,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 2500,
+      "sellMin": 1375,
+      "sellMax": 3000
     }
   },
   {
@@ -1009,6 +1114,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.29,
       "burst": 2.8,
       "basis": "匙吻鲟科参考"
+    },
+    "economy": {
+      "buy": 5600,
+      "sellMin": 3080,
+      "sellMax": 6720
     }
   },
   {
@@ -1055,6 +1165,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.42,
       "burst": 4.8,
       "basis": "亚口鱼科参考"
+    },
+    "economy": {
+      "buy": 1300,
+      "sellMin": 715,
+      "sellMax": 1560
     }
   },
   {
@@ -1101,6 +1216,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.82,
       "burst": 11.0,
       "basis": "鲑科参考"
+    },
+    "economy": {
+      "buy": 980,
+      "sellMin": 539,
+      "sellMax": 1176
     }
   },
   {
@@ -1147,6 +1267,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.28,
       "burst": 4.1,
       "basis": "鳗鲡科参考"
+    },
+    "economy": {
+      "buy": 900,
+      "sellMin": 495,
+      "sellMax": 1080
     }
   },
   {
@@ -1193,6 +1318,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.66,
       "burst": 7.0,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 880,
+      "sellMin": 484,
+      "sellMax": 1056
     }
   },
   {
@@ -1239,6 +1369,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.51,
       "burst": 5.2,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 1150,
+      "sellMin": 633,
+      "sellMax": 1380
     }
   },
   {
@@ -1285,6 +1420,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.96,
       "burst": 13.5,
       "basis": "实测 Ucrit≈0.6 m/s"
+    },
+    "economy": {
+      "buy": 760,
+      "sellMin": 418,
+      "sellMax": 912
     }
   },
   {
@@ -1331,6 +1471,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.58,
       "burst": 5.8,
       "basis": "实测 Ucrit 121.65 cm/s"
+    },
+    "economy": {
+      "buy": 950,
+      "sellMin": 523,
+      "sellMax": 1140
     }
   },
   {
@@ -1377,6 +1522,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.16,
       "burst": 2.2,
       "basis": "洞穴鱼参考"
+    },
+    "economy": {
+      "buy": 1600,
+      "sellMin": 880,
+      "sellMax": 1920
     }
   },
   {
@@ -1423,6 +1573,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.54,
       "burst": 6.0,
       "basis": "裂腹鱼参考"
+    },
+    "economy": {
+      "buy": 1050,
+      "sellMin": 578,
+      "sellMax": 1260
     }
   },
   {
@@ -1469,6 +1624,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.79,
       "burst": 8.8,
       "basis": "同科/同体型参考"
+    },
+    "economy": {
+      "buy": 1480,
+      "sellMin": 814,
+      "sellMax": 1776
     }
   },
   {
@@ -1515,6 +1675,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.52,
       "burst": 7.2,
       "basis": "骨舌鱼参考"
+    },
+    "economy": {
+      "buy": 6800,
+      "sellMin": 3740,
+      "sellMax": 8160
     }
   },
   {
@@ -1561,6 +1726,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.48,
       "burst": 10.2,
       "basis": "巨骨舌鱼参考"
+    },
+    "economy": {
+      "buy": 4400,
+      "sellMin": 2420,
+      "sellMax": 5280
     }
   },
   {
@@ -1607,6 +1777,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.38,
       "burst": 4.5,
       "basis": "鲶科参考"
+    },
+    "economy": {
+      "buy": 5200,
+      "sellMin": 2860,
+      "sellMax": 6240
     }
   },
   {
@@ -1653,6 +1828,11 @@ window.TIDEWATER_ATLAS = [
       "cruise": 0.43,
       "burst": 3.6,
       "basis": "鲟科参考"
+    },
+    "economy": {
+      "buy": 3900,
+      "sellMin": 2145,
+      "sellMax": 4680
     }
   }
 ];

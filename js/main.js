@@ -79,7 +79,20 @@
     fishTagSpecies: $("fishTagSpecies"),
     fishTagNote: $("fishTagNote"),
     clockScale: $("clockScale"),
-    clockScaleOut: $("clockScaleOut")
+    clockScaleOut: $("clockScaleOut"),
+    marketBtn: $("marketBtn"),
+    marketPanel: $("marketPanel"),
+    closeMarket: $("closeMarket"),
+    marketBody: $("marketBody"),
+    marketTabs: document.querySelector(".market-tabs"),
+    marketCoins: $("marketCoins"),
+    marketCapacity: $("marketCapacity"),
+    marketOwnedCount: $("marketOwnedCount"),
+    economyBar: $("economyBar"),
+    walletHud: $("walletHud"),
+    capacityHud: $("capacityHud"),
+    marketTabBuy: $("marketTabBuy"),
+    marketTabSell: $("marketTabSell")
   };
 
   const audio = new T.AmbientAudio();
@@ -100,6 +113,11 @@
   let resizeTimer = 0;
   let lastClock = { main: "", period: "", sec: "", date: "", lunar: "" };
   let lastStrikeFeedback = 0;
+  let economy = null;
+  let marketOpen = false;
+  let marketTab = "buy";
+  let marketRefreshTimer = 0;
+  let dailyGiftAmount = 0;
 
   let lunarFormatter = null;
   try {
@@ -319,6 +337,7 @@
 
   function openSettings() {
     if (settingsOpen) return;
+    if (marketOpen) closeMarket(false);
     settingsOpen = true;
     pauseIdle();
     hideFishTag();
@@ -350,9 +369,174 @@
     else openSettings();
   }
 
+  /* ---------- 清溪鱼市 & 溪光经济 ---------- */
+
+  function fmtNum(n) {
+    return Math.round(Number(n) || 0).toLocaleString("en-US");
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function updateEconomyChrome() {
+    if (!economy) return;
+    const s = economy.stats();
+    const coins = fmtNum(s.coins);
+    const cap = s.owned + " / " + s.capacity;
+    if (els.walletHud) els.walletHud.textContent = coins;
+    if (els.marketCoins) els.marketCoins.textContent = coins;
+    if (els.capacityHud) els.capacityHud.textContent = cap;
+    if (els.marketCapacity) els.marketCapacity.textContent = cap;
+    if (els.marketOwnedCount) els.marketOwnedCount.textContent = String(s.owned);
+    if (els.economyBar) els.economyBar.setAttribute("aria-label", "打开鱼市：溪光 " + s.coins + "，鱼缸 " + s.owned + "/" + s.capacity + " 尾");
+  }
+
+  function marketBuyCard(entry, owned, coins, full) {
+    const eco = entry.economy;
+    const short = coins < eco.buy;
+    const disabled = full || short;
+    const why = full ? "鱼缸已满，先卖一条" : short ? "溪光不足" : "买入后立即入缸";
+    const label = full ? "鱼缸满" : short ? "溪光少" : "买入";
+    return '<article class="market-card" data-num="' + entry.num + '">' +
+      '<div class="market-thumb"><img src="assets/atlas/' + (entry.num < 10 ? "0" + entry.num : entry.num) + '.png" alt="" loading="lazy"></div>' +
+      '<div class="market-card-title"><h3>' + escHtml(entry.zh) + '</h3><span class="market-tier">' + escHtml(entry.tier) + '</span></div>' +
+      '<p class="market-meta">在缸 <b>' + owned + '</b> 条 · 成鱼卖 <b>' + eco.sellMax + '</b></p>' +
+      '<div class="market-buy-row"><span class="market-price">' + eco.buy + ' 溪光</span>' +
+      '<button class="market-buy" type="button" data-buy-num="' + entry.num + '"' + (disabled ? " disabled" : "") +
+      ' title="' + escHtml(why) + '" aria-label="买入 ' + escHtml(entry.zh) + '，' + eco.buy + ' 溪光">' + label + '</button></div>' +
+      '</article>';
+  }
+
+  function renderMarketBody() {
+    if (!economy || !els.marketBody) return;
+    updateEconomyChrome();
+    const s = economy.stats();
+    const recs = economy.records().slice().sort(function (a, b) { return a.num - b.num || a.uid - b.uid; });
+    if (marketTab === "buy") {
+      const byNum = {};
+      for (const f of recs) byNum[f.num] = (byNum[f.num] || 0) + 1;
+      const cards = (window.TIDEWATER_ATLAS || []).map(function (e) {
+        return marketBuyCard(e, byNum[e.num] || 0, s.coins, s.owned >= s.capacity);
+      });
+      els.marketBody.innerHTML = '<div class="market-grid">' + cards.join("") + "</div>";
+    } else if (!recs.length) {
+      els.marketBody.innerHTML = '<p class="market-empty">鱼缸里没有鱼了。<br>去「选鱼入缸」用溪光请回新伙伴吧。</p>';
+    } else {
+      const rows = recs.map(function (rec) {
+        const e = economy.entry(rec.num);
+        const value = economy.sellValue(rec);
+        return '<article class="sell-row" data-uid="' + rec.uid + '">' +
+          '<img src="assets/atlas/' + (rec.num < 10 ? "0" + rec.num : rec.num) + '.png" alt="" loading="lazy">' +
+          '<div class="sell-info">' + '<p class="sell-name"><b>' + escHtml(rec.name) + '</b> <span>' + escHtml(e.zh) + '</span></p>' +
+          '<p class="sell-detail">' + economy.stage(rec.growth) + ' · 成长 ' + rec.growth + '% · 买价 ' + e.economy.buy + '</p>' +
+          '<div class="growth-track" aria-hidden="true"><span class="growth-fill" style="width:' + rec.growth + '%"></span></div></div>' +
+          '<button class="sell-btn" type="button" data-sell-uid="' + rec.uid + '" aria-label="卖出 ' + escHtml(rec.name) + '（' + escHtml(e.zh) + '），获得 ' + value + ' 溪光">卖出 +' + value + '</button>' +
+          '</article>';
+      });
+      els.marketBody.innerHTML = '<div class="sell-list">' + rows.join("") + "</div>";
+    }
+    for (const b of els.marketTabs.querySelectorAll("[data-market-tab]")) {
+      const on = b.dataset.marketTab === marketTab;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function setMarketTab(tab) {
+    marketTab = tab === "sell" ? "sell" : "buy";
+    if (els.marketBody) els.marketBody.scrollTop = 0;
+    if (marketOpen) renderMarketBody();
+  }
+
+  function openMarket(tab) {
+    if (!economy) return;
+    if (marketOpen) {
+      if (tab) setMarketTab(tab);
+      return;
+    }
+    if (settingsOpen) closeSettings(false);
+    marketOpen = true;
+    marketTab = tab === "sell" ? "sell" : "buy";
+    pauseIdle();
+    hideFishTag();
+    hideHint(true);
+    els.marketPanel.classList.add("is-open");
+    els.marketPanel.removeAttribute("inert");
+    els.marketPanel.setAttribute("aria-hidden", "false");
+    els.marketBtn.setAttribute("aria-expanded", "true");
+    if (els.economyBar) els.economyBar.setAttribute("aria-expanded", "true");
+    document.body.classList.add("has-panel");
+    renderMarketBody();
+    window.setTimeout(function () {
+      if (marketOpen) els.closeMarket.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function closeMarket(returnFocus) {
+    if (!marketOpen) return;
+    marketOpen = false;
+    els.marketPanel.classList.remove("is-open");
+    els.marketPanel.setAttribute("inert", "");
+    els.marketPanel.setAttribute("aria-hidden", "true");
+    els.marketBtn.setAttribute("aria-expanded", "false");
+    if (els.economyBar) els.economyBar.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("has-panel");
+    if (returnFocus !== false) els.marketBtn.focus({ preventScroll: true });
+    wakeUI();
+  }
+
+  function scheduleMarketRefresh() {
+    clearTimeout(marketRefreshTimer);
+    marketRefreshTimer = window.setTimeout(function () {
+      marketRefreshTimer = 0;
+      if (!marketOpen) return;
+      updateEconomyChrome();
+      renderMarketBody();
+    }, 180);
+  }
+
+  function buyFish(num) {
+    if (!economy || !aq) return;
+    const e = economy.entry(num);
+    const res = economy.buy(num);
+    if (!res.ok) {
+      if (res.reason === "full") showToast("鱼缸已满 " + economy.CAPACITY + "/" + economy.CAPACITY + "，先在「卖鱼换溪光」里卖一条", 2600);
+      else if (res.reason === "coins") showToast("溪光还差 " + res.need + "，先投喂/卖鱼或明天再来", 2400);
+      else showToast("这条鱼暂时买不到", 1800);
+      return;
+    }
+    const f = aq.addFishFromRecord(res.record);
+    updateEconomyChrome();
+    if (marketOpen) renderMarketBody();
+    if (f) {
+      if (aq._spawnSparkles) aq._spawnSparkles(f.x, f.y, 16, "#ffe4a0", 1);
+      if (aq._ripple) aq._ripple(f.x, f.y, 5 * aq.scale, 25 * aq.scale, 0.55, 0.55, 0.7);
+    }
+    showToast("已买下 " + res.record.name + " · " + e.zh + " · 溪光 -" + res.cost, 1900);
+    wakeUI();
+  }
+
+  function sellFish(uid) {
+    if (!economy || !aq) return;
+    const rec = economy.record(uid);
+    if (!rec) return;
+    const e = economy.entry(rec.num);
+    const res = economy.sell(uid);
+    if (!res.ok) { showToast("这条鱼已经不在缸里了", 1800); return; }
+    aq.removeFishByUid(uid);
+    if (tagFish && tagFish.uid === uid) hideFishTag();
+    updateEconomyChrome();
+    if (marketOpen) renderMarketBody();
+    showToast("已卖出 " + rec.name + " · " + e.zh + " · 溪光 +" + res.value, 1900);
+    wakeUI();
+  }
+
   /* ---------- Fish name tag ---------- */
 
-  function showFishTag(fish, noteText) {
+  function showFishTag(fish, noteText, feedReward) {
     if (!fish) return;
     tagFish = fish;
     tagUntil = performance.now() + 2850;
@@ -361,8 +545,11 @@
       const notes = fish.spec.strikeNotes || fish.spec.notes;
       note = notes[Math.floor(Math.random() * notes.length)];
     }
+    if (feedReward && feedReward.ok) {
+      note += (feedReward.growthGain > 0 ? " · 成长 +" + feedReward.growthGain : " · 已成鱼") + " · 溪光 +" + feedReward.coin;
+    }
     els.fishTagName.textContent = fish.name;
-    els.fishTagSpecies.textContent = fish.spec.name;
+    els.fishTagSpecies.textContent = fish.spec.name + (economy && fish.growth != null ? " · " + economy.stage(fish.growth) + " " + Math.round(fish.growth) + "%" : "");
     els.fishTagNote.textContent = note;
     els.fishTag.classList.add("is-visible");
     updateFishTag();
@@ -559,6 +746,31 @@
     els.closeSettings.addEventListener("click", function () {
       closeSettings(true);
     });
+    els.marketBtn.addEventListener("click", function () {
+      if (marketOpen) closeMarket(true);
+      else openMarket("buy");
+    });
+    els.closeMarket.addEventListener("click", function () {
+      closeMarket(true);
+    });
+    els.economyBar.addEventListener("click", function () {
+      openMarket(marketTab || "buy");
+    });
+    els.marketTabs.addEventListener("click", function (e) {
+      const tab = e.target.closest ? e.target.closest("[data-market-tab]") : null;
+      if (!tab || !marketOpen) return;
+      setMarketTab(tab.dataset.marketTab);
+    });
+    els.marketBody.addEventListener("click", function (e) {
+      const btn = e.target.closest ? e.target.closest("[data-buy-num], [data-sell-uid]") : null;
+      if (!btn) return;
+      if (btn.hasAttribute("data-buy-num")) {
+        if (btn.disabled) return;
+        buyFish(Number(btn.getAttribute("data-buy-num")));
+      } else {
+        sellFish(Number(btn.getAttribute("data-sell-uid")));
+      }
+    });
 
     els.panel.addEventListener("change", function (e) {
       const el = e.target;
@@ -613,6 +825,12 @@
         closeSettings(false);
       }
     }, true);
+    window.addEventListener("pointerdown", function (e) {
+      if (marketOpen && !els.marketPanel.contains(e.target) && !els.marketBtn.contains(e.target) && !els.economyBar.contains(e.target)) {
+        if (e.target === els.canvas) swallowPointerId = e.pointerId;
+        closeMarket(false);
+      }
+    }, true);
 
     // First and subsequent gestures: unlock audio and request the wake lock.
     window.addEventListener("pointerdown", function () {
@@ -630,7 +848,10 @@
 
     window.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        if (settingsOpen) {
+        if (marketOpen) {
+          e.preventDefault();
+          closeMarket(true);
+        } else if (settingsOpen) {
           e.preventDefault();
           closeSettings(true);
         }
@@ -641,7 +862,7 @@
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "A" || tag === "LABEL") return;
       if (e.code === "Space" || e.code === "KeyF") {
         if (tag === "BUTTON") return;
-        if (settingsOpen) return;
+        if (settingsOpen || marketOpen) return;
         e.preventDefault();
         if (!e.repeat) triggerFeed();
       } else if (e.code === "KeyS") {
@@ -703,7 +924,13 @@
   }
 
   function boot() {
-    aq = new T.Aquarium(els.canvas, { onFirstFrame: reveal });
+    if (T.Economy) {
+      T.Economy.init();
+      economy = T.Economy;
+      dailyGiftAmount = economy.claimDaily();
+    }
+    aq = new T.Aquarium(els.canvas, { onFirstFrame: reveal, roster: economy ? economy.roster() : null });
+    if (T.PhotoFish && T.PhotoFish.ensureAll) T.PhotoFish.ensureAll();
     if (photo) {
       photo.onLost = function () {
         prefs.photoMode = false;
@@ -730,9 +957,18 @@
       document.body.classList.toggle("is-night", target > 0.55);
     };
     aq.onStrike = function (fish) {
+      let feedReward = null;
+      if (economy && fish && fish.uid != null) {
+        feedReward = economy.feed(fish.uid);
+        if (feedReward.ok) {
+          fish.growth = feedReward.record.growth;
+          updateEconomyChrome();
+          if (marketOpen && marketTab === "sell") scheduleMarketRefresh();
+        }
+      }
       const now = performance.now();
       const quiet = now - lastStrikeFeedback > 300;
-      if (!aq.lure && (quiet || !tagFish)) showFishTag(fish);
+      if (!aq.lure && (quiet || !tagFish)) showFishTag(fish, undefined, feedReward);
       if (quiet) audio.plip(0.5);
       lastStrikeFeedback = now;
     };
@@ -764,6 +1000,21 @@
       tickClock(false);
     }, 250);
     tickClock(true);
+    window.setInterval(function () {
+      if (!economy) return;
+      const gift = economy.claimDaily();
+      if (gift) {
+        updateEconomyChrome();
+        if (marketOpen) renderMarketBody();
+        showToast("今日来馆溪光 +" + gift, 2400);
+      }
+    }, 60000);
+    updateEconomyChrome();
+    if (dailyGiftAmount) {
+      window.setTimeout(function () {
+        showToast("今日来馆溪光 +" + dailyGiftAmount, 2400);
+      }, 950);
+    }
 
     window.addEventListener("resize", handleViewportChange, { passive: true });
     window.addEventListener("orientationchange", handleViewportChange, { passive: true });
@@ -786,10 +1037,15 @@
   // Small read-only-ish debugging hook used for local verification; not shown in the UI.
   window.TidewaterApp = {
     get aquarium() { return aq; },
+    get economy() { return economy; },
     get audio() { return audio; },
     get photoRenderer() { return photo; },
     get prefs() { return prefs; },
     feedBurst: triggerFeed,
-    toggleSettings: toggleSettings
+    toggleSettings: toggleSettings,
+    openMarket: openMarket,
+    closeMarket: closeMarket,
+    buyFish: buyFish,
+    sellFish: sellFish
   };
 })();

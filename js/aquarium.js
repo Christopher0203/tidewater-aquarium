@@ -1,4 +1,4 @@
-/* TIDEWATER v6.0.0 — 清溪游速篇
+/* TIDEWATER v7.0.0 — 清溪鱼市
    A stream-tank biotope: rounded river stones, leaf litter, driftwood, Vallisneria,
    Cryptocoryne and Anubias. Fish bend and undulate, hover upstream, dart for food,
    and follow a finger-held lure. All scene art is painted procedurally with Canvas 2D. */
@@ -536,6 +536,7 @@
       this.schoolCenter = null;
       this.lure = null;
       this.press = null;
+      this._fishSeeded = false;
       this._firstFrameDone = false;
       this._causticTick = -1;
       this._causticCanvas = null;
@@ -616,8 +617,10 @@
       this._computeLayout();
       this._buildEnvironment();
       if (this.photoBackdropReady) this._installPhotoPerches(false);
-      if (initial || !this.fish.length) this._createFish();
-      else this._rescaleFish(oldW, oldH);
+      if (initial || !this._fishSeeded) {
+        this._createFish();
+        this._fishSeeded = true;
+      } else this._rescaleFish(oldW, oldH);
       this._updateCausticCanvas(0, true);
       if (this.postProcessor) this.postProcessor.resize(W, H);
     }
@@ -1060,7 +1063,164 @@
 
     /* ---------- fish ---------- */
 
+    _makeRosterFish(rec, rng) {
+      const E = window.Tidewater.Economy;
+      const spec = E ? E.specFor(rec.num) : null;
+      if (!spec) return null;
+      const W = this.W, H = this.H, scale = this.scale;
+      const depth = spec.group === "school" ? 0.82 + rng() * 0.17 : 0.9 + rng() * 0.14;
+      const len = spec.length * scale * depth;
+      // One metrics set for every photo sprite. lengthUnits controls the
+      // slice-wave amplitude; noseLocal keeps pellet contact at the snout.
+      const metrics = { lengthUnits: 1.6, noseLocal: 0.75 };
+      return {
+        id: ++this._fishId,
+        uid: rec.uid,
+        num: rec.num,
+        species: spec.id,
+        spec: spec,
+        entry: spec.entry,
+        name: rec.name,
+        growth: rec.growth == null ? 100 : rec.growth,
+        depth: depth,
+        len: len,
+        size: len / metrics.lengthUnits,
+        metrics: metrics,
+        x: W * 0.5,
+        y: H * 0.45,
+        vx: 0,
+        vy: 0,
+        angle: Math.PI,
+        wavePhase: rng() * TAU,
+        tailVigor: 0.55,
+        bend: 0,
+        alpha: clamp(0.86 + depth * 0.14, 0.86, 1),
+        satiety: 0.48 + rng() * 0.18,
+        strikeT: 0,
+        strikeDur: 0.36,
+        retarget: 0,
+        holdT: 0,
+        tx: W * 0.5,
+        ty: H * 0.4,
+        benthic: spec.group === "benthic",
+        perch: null,
+        hopTarget: null,
+        rest: 1.5 + rng() * 4,
+        eatCount: 0,
+        phase: rng() * TAU
+      };
+    }
+
+    _createFishFromRoster(roster) {
+      const E = window.Tidewater.Economy;
+      const W = this.W, H = this.H, scale = this.scale;
+      const rng = mulberry32(0x51a1);
+      this.fish = [];
+      this._fishId = 0;
+      this.schoolCenter = { x: W * 0.64, y: H * 0.35, tx: W * 0.64, ty: H * 0.35, timer: 0 };
+      const initPos = {
+        6: [[0.45, 0.32], [0.7, 0.54]],
+        14: [[0.57, 0.46]],
+        3: [[0.275, 0.565], [0.735, 0.63], [0.82, 0.41]]
+      };
+      const seen = {};
+      let benthicIndex = 0;
+      for (const rec of roster) {
+        if (!rec || !E || !E.entry(rec.num)) continue;
+        const f = this._makeRosterFish(rec, rng);
+        if (!f) continue;
+        const baseSpeed = this._speedBase(f);
+        const n = (seen[rec.num] = (seen[rec.num] || 0) + 1) - 1;
+        if (f.benthic) {
+          if (this.perches.length) f.perch = this.perches[benthicIndex % this.perches.length];
+          benthicIndex++;
+          if (f.perch) {
+            f.x = f.perch.x;
+            f.y = f.perch.y;
+            f.angle = f.perch.angle;
+            f.tailVigor = 0.28;
+          }
+        } else if (f.spec.group === "school") {
+          const a = rng() * TAU;
+          const rr = Math.sqrt(rng()) * Math.min(W * 0.085, H * 0.14);
+          f.x = this.schoolCenter.x + Math.cos(a) * rr;
+          f.y = this.schoolCenter.y + Math.sin(a) * rr * 0.68;
+          f.vx = -baseSpeed * 0.3;
+          f.vy = (rng() - 0.5) * 6 * scale;
+          f.angle = Math.atan2(f.vy, f.vx);
+        } else {
+          const arr = initPos[rec.num];
+          const p = (arr && arr[n]) || [0.2 + rng() * 0.7, 0.16 + rng() * 0.48];
+          f.x = p[0] * W + (rng() - 0.5) * W * 0.045;
+          f.y = p[1] * H + (rng() - 0.5) * H * 0.035;
+          f.vx = -baseSpeed * 0.25;
+          f.vy = (rng() - 0.5) * 5 * scale;
+          f.angle = Math.atan2(f.vy, f.vx);
+        }
+        this.fish.push(f);
+      }
+      this.fishDrawOrder = this.fish.slice().sort((a, b) => a.depth - b.depth);
+      for (const f of this.fish) {
+        if (f.benthic) continue;
+        const side = Math.max(24, f.len * 0.38);
+        f.x = clamp(f.x, side, W - side);
+        f.y = clamp(f.y, Math.max(H * 0.15, f.len * 0.42), this.sandTop(f.x) - f.len * 0.5);
+        this._chooseWander(f);
+      }
+    }
+
+    addFishFromRecord(rec) {
+      if (!rec || this.fish.some((f) => f.uid === rec.uid)) return null;
+      const rng = mulberry32((0x9e3779b9 ^ (rec.uid >>> 0) ^ 0x51a1) >>> 0);
+      const f = this._makeRosterFish(rec, rng);
+      if (!f) return null;
+      const W = this.W, H = this.H;
+      const baseSpeed = this._speedBase(f);
+      if (f.benthic) {
+        const taken = new Set(this.fish.filter((o) => o.benthic && o.perch).map((o) => o.perch));
+        const p = this.perches.find((q) => !taken.has(q)) || this.perches[0];
+        if (p) {
+          f.perch = p;
+          f.x = p.x; f.y = p.y; f.angle = p.angle; f.vx = 0; f.vy = 0;
+          f.tailVigor = 0.28;
+        }
+      } else if (f.spec.group === "school") {
+        const a = rng() * TAU;
+        const rr = Math.sqrt(rng()) * Math.min(W * 0.085, H * 0.14);
+        f.x = this.schoolCenter.x + Math.cos(a) * rr;
+        f.y = this.schoolCenter.y + Math.sin(a) * rr * 0.68;
+        f.vx = -baseSpeed * 0.3;
+        f.vy = (rng() - 0.5) * 6 * this.scale;
+        f.angle = Math.atan2(f.vy, f.vx);
+      } else {
+        // New purchases arrive on the open left side so the addition stays
+        // visible beside the market panel.
+        const side = Math.max(24, f.len * 0.38);
+        f.x = clamp(W * 0.29 + (rng() - 0.5) * W * 0.1, side, W - side);
+        f.y = clamp(H * 0.34 + (rng() - 0.3) * H * 0.16, Math.max(H * 0.15, f.len * 0.42), this.sandTop(f.x) - f.len * 0.5);
+        f.vx = -baseSpeed * 0.25;
+        f.vy = (rng() - 0.5) * 5 * this.scale;
+        f.angle = Math.atan2(f.vy, f.vx);
+      }
+      this.fish.push(f);
+      this.fishDrawOrder = this.fish.slice().sort((a, b) => a.depth - b.depth);
+      if (!f.benthic) this._chooseWander(f);
+      return f;
+    }
+
+    removeFishByUid(uid) {
+      const i = this.fish.findIndex((f) => f.uid === uid);
+      if (i < 0) return null;
+      const f = this.fish.splice(i, 1)[0];
+      this.fishDrawOrder = this.fishDrawOrder.filter((o) => o.uid !== uid);
+      return f;
+    }
+
     _createFish() {
+      if (Array.isArray(this.options.roster) && window.Tidewater.Economy) {
+        this._createFishFromRoster(this.options.roster);
+        return;
+      }
       const T = window.Tidewater;
       const species = T.SPECIES;
       const art = T.FishArt;
@@ -1201,9 +1361,13 @@
       const H = this.H;
       const scale = this.scale;
       const clampWater = (x, y) => {
-        x = clamp(x, 24 * scale + 6, W - 24 * scale - 6);
+        // Bigger bought fish need a wider top/side margin so their long bodies
+        // do not get clipped by the tank edges.
+        const side = Math.max(24 * scale + 6, f.len * 0.38);
+        x = clamp(x, side, W - side);
+        const top = Math.max(H * 0.13, f.len * 0.42);
         const maxY = this.sandTop(x) - Math.max(f.len * 0.65, 16 * scale);
-        y = clamp(y, H * 0.13, Math.max(H * 0.14, maxY));
+        y = clamp(y, top, Math.max(top, maxY));
         return [x, y];
       };
       let tx, ty;
@@ -2274,7 +2438,7 @@
         c.fill();
         c.restore();
         const usedPhoto = window.Tidewater.PhotoFish && window.Tidewater.PhotoFish.draw(c, f, t);
-        if (!usedPhoto) window.Tidewater.FishArt.draw(c, f, t);
+        if (!usedPhoto && f.spec.bodyType) window.Tidewater.FishArt.draw(c, f, t);
       }
     }
 
